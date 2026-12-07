@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 5 Complete Review — Sports, Relationships, Practical English &amp; Regret</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --text: #1F2421;
+      --muted: #646B66;
+      --border: #E8E3DC;
+      --accent: #C85A32;
+      --accent-soft: #FDF1EC;
+      --accent-hover: #B04A26;
+      --green: #2E7D5B;
+      --green-soft: #EAF5F0;
+      --amber: #D97706;
+      --amber-soft: #FEF6E7;
+      --red: #C53030;
+      --red-soft: #FDECEC;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 20px rgba(31, 36, 33, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Sticky Top Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px 10px;
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand-title span {
+      color: var(--accent);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill strong {
+      color: var(--accent);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #E9E4DD;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Quick-Jump Nav */
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-pill.done {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), #E08A5B, var(--green));
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 680px;
+    }
+
+    /* Task Cards */
+    .task-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 135px;
+    }
+
+    .task-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .task-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .task-title {
+      font-size: 1.3rem;
+      color: var(--text);
+    }
+
+    .task-score-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .task-score-badge.perfect {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .task-instruction {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Buttons */
+    .task-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--muted);
+    }
+
+    .btn-hint {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #F3D19E;
+      background: var(--amber-soft);
+      color: #B45309;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-hint:hover {
+      background: #FDE9C4;
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: #92400E;
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .hint-box.visible {
+      display: block;
+    }
+
+    /* Inputs */
+    .text-input {
+      font-family: inherit;
+      font-size: 0.93rem;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      width: 100%;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    .text-input.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: #1B4D38;
+    }
+
+    .text-input.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: #8B1E1E;
+    }
+
+    .answer-reveal {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green);
+      margin-top: 4px;
+      display: none;
+    }
+
+    .answer-reveal.visible {
+      display: block;
+    }
+
+    /* Task 1: Vowels Removed */
+    .vowel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .vowel-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .vowel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .vowel-code {
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+      background: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      letter-spacing: 0.04em;
+    }
+
+    /* Task 2: Narrative Tenses Inline Dropdowns */
+    .story-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-size: 1rem;
+      line-height: 2.1;
+    }
+
+    .inline-select {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1.5px solid #D5CEC4;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+      margin: 0 2px;
+    }
+
+    .inline-select:focus {
+      border-color: var(--accent);
+    }
+
+    .inline-select.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .inline-select.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .grammar-feedback {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .grammar-feedback.visible {
+      display: block;
+    }
+
+    .grammar-feedback ul {
+      margin-left: 18px;
+      margin-top: 6px;
+    }
+
+    /* Multiple Choice Items (Tasks 3, 4, 6, 7, 8) */
+    .mc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mc-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .mc-question {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .mc-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mc-btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mc-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mc-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mc-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .mc-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .explain-note {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.83rem;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .explain-note.visible {
+      display: block;
+    }
+
+    /* Task 5 & 9: Fill-in-the-blank rows */
+    .fill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fill-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .fill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .highlight-phrase {
+      background: #FDE8DF;
+      color: #9A3B1B;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    /* Task 10: Matching Game */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .match-grid {
+        grid-template-columns: 1fr;
+      }
+      .vowel-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-col-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .match-card {
+      font-family: inherit;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .match-card.idiom {
+      font-weight: 700;
+    }
+
+    .match-card:hover:not(.matched) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .match-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(200, 90, 50, 0.2);
+    }
+
+    .match-card.matched {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    .match-card.shake {
+      animation: shake 0.35s ease;
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    /* Task 11: Contextual Cloze with Word Bank */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .bank-pill {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bank-pill:hover:not(.used) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .bank-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .bank-pill.used {
+      opacity: 0.45;
+      text-decoration: line-through;
+      background: #EFECE6;
+    }
+
+    .cloze-input {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      width: 145px;
+      padding: 3px 8px;
+      border: 1.5px solid #D5CEC4;
+      border-radius: 7px;
+      background: #FFFFFF;
+      color: var(--text);
+      text-align: center;
+      outline: none;
+      margin: 0 2px;
+      transition: all 0.15s ease;
+    }
+
+    .cloze-input:focus {
+      border-color: var(--accent);
+    }
+
+    .cloze-input.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .cloze-input.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* Task 12: Summary Card */
+    .summary-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDF8F4 100%);
+      border: 2px solid var(--accent);
+    }
+
+    .summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    .score-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: conic-gradient(var(--green) 0%, #E8E3DC 0%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .score-circle-inner {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-pct {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+
+    .breakdown-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .breakdown-item strong {
+      color: var(--accent);
+    }
+
+    .breakdown-item.perfect strong {
+      color: var(--green);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Header -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-title serif">Unit 5 Review <span>• Sonya</span></div>
+        <div class="stats-bar">
+          <div class="stat-pill">Progress: <strong id="header-progress">0 / 90</strong></div>
+          <div class="stat-pill">Score: <strong id="header-score">0 / 90</strong></div>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="header-bar"></div>
+      </div>
+      <nav class="nav-pills" aria-label="Quick jump to tasks">
+        <a class="nav-pill" id="nav-1" href="#task-1">1. Vowels</a>
+        <a class="nav-pill" id="nav-2" href="#task-2">2. Narrative</a>
+        <a class="nav-pill" id="nav-3" href="#task-3">3. Sport</a>
+        <a class="nav-pill" id="nav-4" href="#task-4">4. Habits</a>
+        <a class="nav-pill" id="nav-5" href="#task-5">5. -ship</a>
+        <a class="nav-pill" id="nav-6" href="#task-6">6. Practical</a>
+        <a class="nav-pill" id="nav-7" href="#task-7">7. Past Modals</a>
+        <a class="nav-pill" id="nav-8" href="#task-8">8. Regret</a>
+        <a class="nav-pill" id="nav-9" href="#task-9">9. Upgrade</a>
+        <a class="nav-pill" id="nav-10" href="#task-10">10. Idioms</a>
+        <a class="nav-pill" id="nav-11" href="#task-11">11. Cloze</a>
+        <a class="nav-pill" id="nav-12" href="#task-12">12. Summary</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="hero-badge">B2 Homework Review</span>
+      <h1>Unit 5 Complete Review — Sports, Relationships, Practical English &amp; Regret</h1>
+      <p>Welcome, Sonya! Work through all 11 interactive tasks at your own pace. Use the <strong>💡 Hint</strong> buttons whenever you need a nudge, check your answers as you go, and copy your final report at the bottom to send to your teacher.</p>
+    </section>
+
+    <!-- TASK 1 -->
+    <section class="task-card" id="task-1">
+      <div class="task-header">
+        <div>
+          <span class="task-num">Task 1 • Active Recall</span>
+          <h2 class="task-title">Vowels Removed</h2>
+        </div>
+        <span class="task-score-badge" id="score-1">0 / 10</span>
+      </div>
+      <p class="task-instruction">Type the full word or phrase (vowels have been removed). Click 💡 Hint if you need a clue!</p>
+      <div class="vowel-grid" id="t1-container"></div>
+      <div class="task-actions">
+        <button class="btn btn-primary" onclick="checkTask1()">Check Answers</button>
+        <button class="btn btn-secondary" onclick="resetTask1()">Reset Task</button>
+      </div>
+    </section>
+
+    <!-- TASK 2 -->
+    <section class="task-card" id="task-2">
+      <div class="task-header">
+        <div>
+          <span class="task-num">Task 2 • Grammar (Unit 5A)</span>
+          <h2 class="task-title">Narrative Tenses</h2>
+        </div>
+        <span class="task-score-badge" id="score-2">0 / 8</span>
+      </div>
+      <p class="task-instruction">Complete the sports story by choosing the correct verb form (Past Simple, Past Continuous, or Past Perfect) in each dropdown.</p>
+      <div class="story-box" id="t2-container">
+        Last Saturday, our local team
+        <select class="inline-select" data-idx="0"><option value="">— choose —</option><option value="was playing">was playing</option><option value="played">played</option><option value="had played">had played</option></select>
+        in the regional final. We
+        <select class="inline-select" data-idx="1"><option value="">— choose —</option><option value="trained">trained</option><option value="had trained">had trained</option><option value="were training">were training</option></select>
+        really hard for three months before the match, so everyone felt confident. In the 80th minute, the score was 1–1. Suddenly, our striker
+        <select class="inline-select" data-idx="2"><option value="">— choose —</option><option value="ran">ran</option><option value="was running">was running</option><option value="had run">had run</option></select>
+        towards the goal when a defender tripped him. The referee immediately
+        <select class="inline-select" data-idx="3"><option value="">— choose —</option><option value="blew">blew</option><option value="was blowing">was blowing</option><option value="had blown">had blown</option></select>
+        his whistle and
+        <select class="inline-select" data-idx="4"><option value="">— choose —</option><option value="sent">sent</option><option value="was sending">was sending</option><option value="had sent">had sent</option></select>
+        the defender off! I stepped up to take the penalty. My heart was racing because I
+        <select class="inline-select" data-idx="5"><option value="">— choose —</option><option value="never took">never took</option><option value="had never taken">had never taken</option><option value="wasn't taking">wasn't taking</option></select>
+        a penalty in a final before. Luckily, I
+        <select class="inline-select" data-idx="6"><option value="">— choose —</option><option value="scored">scored</option><option value="was scoring">was scoring</option><option value="had scored">had scored</option></select>
+        the winning goal, and the crowd
+        <select class="inline-select" data-idx="7"><option value="">— choose —</option><option value="went">went</option><option value="was going">was going</option><option value="had gone">had gone</option></select>
+        completely wild!
+      </div>
+      <div class="grammar-feedback" id="t2-feedback">
+        <strong>Quick Grammar Check:</strong>
+        <ul>
+          <li><strong>Past Continuous</strong> (<em>was playing, was running</em>): actions in progress at a specific moment or interrupted by another action.</li>
+          <li><strong>Past Perfect</strong> (<em>had trained, had never taken</em>): actions that happened <em>before</em> the main past events.</li>
+          <li><strong>Past Simple</strong> (<em>blew, sent, scored, went</em>): main completed actions in sequence.</li>
+        </ul>
+      </div>
+      <div class="task-actions">
+        <button class="btn btn-primary" onclick="checkTask2()">Check Answers</button>
+        <button class="btn btn-secondary" onclick="resetTask2()">Reset Task</button>
+      </div>
+    </section>
+
+    <!-- TASK 3 -->
+    <section class="task-card" id="task-3">
+      <div class="task-header">
+        <div>
+          <span class="task-num">Task 3 • Vocabulary (Unit 5A)</span>
+          <h2 class="task-title">The World of Sport</h2>
+        </div>
+        <span class="task-score-badge" id="score-3">0 / 8</span>
+      </div>
+      <p class="task-instruction">Choose the correct word to complete each sentence.</p>
+      <div class="mc-list" id="t3-container"></div>
+      <div class="task-actions">
+        <button class="btn btn-primary" onclick="checkMC(3)">Check Answers</button>
+        <button class="btn btn-secondary" onclick="resetMC(3)">Reset Task</button>
+      </div>
+    </section>
+
+    <!-- TASK 4 -->
+    <section class="task-card" id="task-4">
+      <div class="task-header">
+        <div>
+          <span class="task-num">Task 4 • Grammar (Unit 5B)</span>
+          <h2 class="task-title">Past &amp; Present Habits</h2>
+        </div>
+        <span class="task-score-badge" id="score-4">0 / 8</span>
+      </div>
+      <p class="task-instruction">Select the grammatically correct option (<em>used to, usually, be/get used to</em>).</p>
+      <div class="mc-list" id="t4-container"></div>
+      <div class="task-actions">
+        <button class="btn btn-primary" onclick="checkMC(4)">Check Answers</button>
+        <button class="btn btn-secondary" onclick="resetMC(4)">Reset Task</button>
+      </div>
+    </section>
+
+    <!-- TASK 5 -->
+    <section class="task-card" id="task-5">
+      <div class="task-header">
+        <div>
+          <span class="task-num">Task 5 • Vocabulary (Unit 5B)</span>
+          <h2 class="task-title">Relationships &amp; <em>-ship</em> Word Building</h2>
+        </div>
+        <span class="task-score-badge" id="score-5">0 / 8</span>
+      </div>
+      <p class="task-instruction">Type the missing word. Click 💡 Hint if needed.</p>
+      <div class="fill-list" id="t5-container"></div>
+      <div class="task-actions">
+        <button class="btn btn-primary" onclick="checkTask5()">Check Answers</button>
+        <button class="btn btn-secondary" onclick="resetTask5()">Reset Task</button>
+      </div>
+    </section>
+
+    <!-- TASK 6 -->
+    <section class="task-card" id="task-6">
+      <div class="task-header">
+        <div>
+          <span class="task-num">Task 6 • Practical English</span>
+          <h2 class="task-title">Permissions, Requests &amp; Agreement</h2>
+        </div>
+        <span class="task-score-badge" id="score-6">0 / 6</span>
+      </div>
+      <p class="task-instruction">Choose the most natural, accurate response or phrase in each mini-dialogue.</p>
+      <div class="mc-list" id="t6-container"></div>
+      <div class="task-actions">
+        <button class="btn btn-primary" onclick="checkMC(6)">Check Answers</button>
+        <button class="btn btn-secondary" onclick="resetMC(6)">Reset Task</button>
+      </div>
+    </section>
+
+    <!-- TASK 7 -->
+    <section class="task-card" id="task-7">
+      <div class="task-header">
+        <div>
+          <span class="task-num">Task 7 • Grammar</span>
+          <h2 class="task-title">Past Modals (<em>should have / could have / would have</em>)</h2>
+        </div>
+        <span class="task-score-badge" id="score-7">0 / 8</span>
+      </div>
+      <p class="task-instruction">Choose the best Past Modal based on the meaning (Regret/Mistake vs. Missed Option vs. Blocked Intention).</p>
+      <div class="mc-list" id="t7-container"></div>
+      <div class="task-actions">
+        <button class="btn btn-primary" onclick="checkMC(7)">Check Answers</button>
+        <button class="btn btn-secondary" onclick="resetMC(7)">Reset Task</button>
+      </div>
+    </section>
+
+    <!-- TASK 8 -->
+    <section class="task-card" id="task-8">
+      <div class="task-header">
+        <div>
+          <span class="task-num">Task 8 • Grammar</span>
+          <h2 class="task-title"><em>Regret</em> Patterns Trap Check</h2>
+        </div>
+        <span class="task-score-badge" id="score-8">0 / 6</span>
+      </div>
+      <p class="task-instruction">Watch out for common traps! Choose the grammatically correct option.</p>
+      <div class="mc-list" id="t8-container"></div>
+      <div class="task-actions">
+        <button class="btn btn-primary" onclick="checkMC(8)">Check Answers</button>
+        <button class="btn btn-secondary" onclick="resetMC(8)">Reset Task</button>
+      </div>
+    </section>
+
+    <!-- TASK 9 -->
+    <section class="task-card" id="task-9">
+      <div class="task-header">
+        <div>
+          <span class="task-num">Task 9 • Vocabulary Upgrade</span>
+          <h2 class="task-title">Simple ➔ B2/C1 (Buff Doge Edition)</h2>
+        </div>
+        <span class="task-score-badge" id="score-9">0 / 8</span>
+      </div>
+      <p class="task-instruction">Read the simple sentence and type the upgraded B2/C1 phrase to replace the highlighted part. Use 💡 Hint if you get stuck!</p>
+      <div class="fill-list" id="t9-container"></div>
+      <div class="task-actions">
+        <button class="btn btn-primary" onclick="checkTask9()">Check Answers</button>
+        <button class="btn btn-secondary" onclick="resetTask9()">Reset Task</button>
+      </div>
+    </section>
+
+    <!-- TASK 10 -->
+    <section class="task-card" id="task-10">
+      <div class="task-header">
+        <div>
+          <span class="task-num">Task 10 • Halloween Extra</span>
+          <h2 class="task-title">Fear &amp; Emotion Idioms Matching</h2>
+        </div>
+        <span class="task-score-badge" id="score-10">0 / 8</span>
+      </div>
+      <p class="task-instruction">Click an idiom on the left, then click its matching meaning on the right!</p>
+      <div class="match-grid">
+        <div>
+          <div class="match-col-title">Idioms</div>
+          <div class="match-col" id="t10-left"></div>
+        </div>
+        <div>
+          <div class="match-col-title">Meanings</div>
+          <div class="match-col" id="t10-right"></div>
+        </div>
+      </div>
+      <div class="task-actions">
+        <button class="btn btn-secondary" onclick="resetTask10()">Reset Matching Game</button>
+      </div>
+    </section>
+
+    <!-- TASK 11 -->
+    <section class="task-card" id="task-11">
+      <div class="task-header">
+        <div>
+          <span class="task-num">Task 11 • Regret Vocabulary</span>
+          <h2 class="task-title">Contextual Cloze — "Letting Go of the Past"</h2>
+        </div>
+        <span class="task-score-badge" id="score-11">0 / 10</span>
+      </div>
+      <p class="task-instruction">Click a word from the Word Bank, then click a gap (or type it in) to complete the story.</p>
+      <div class="word-bank" id="t11-bank"></div>
+      <div class="story-box" id="t11-story">
+        For a long time, I struggled with a (1) <input type="text" class="cloze-input" data-idx="0" aria-label="Gap 1" /> guilt about turning down a dream job offer. At the time, staying in my comfort zone felt safe, even though the offer was so (2) <input type="text" class="cloze-input" data-idx="1" aria-label="Gap 2" />. Whenever friends asked why I hadn't taken it, I would immediately get (3) <input type="text" class="cloze-input" data-idx="2" aria-label="Gap 3" /> and make excuses. Every night, I kept (4) <input type="text" class="cloze-input" data-idx="3" aria-label="Gap 4" /> what could have been, which caused me deep emotional (5) <input type="text" class="cloze-input" data-idx="4" aria-label="Gap 5" />. The real issue was that making a "wrong" choice (6) <input type="text" class="cloze-input" data-idx="5" aria-label="Gap 6" /> with my self-identity as a smart, decisive person. I couldn't (7) <input type="text" class="cloze-input" data-idx="6" aria-label="Gap 7" /> that inner conflict until I became (8) <input type="text" class="cloze-input" data-idx="7" aria-label="Gap 8" /> that I was comparing reality to a fantasy. Now, I'm finally learning to (9) <input type="text" class="cloze-input" data-idx="8" aria-label="Gap 9" /> of the past and (10) <input type="text" class="cloze-input" data-idx="9" aria-label="Gap 10" /> my imperfections.
+      </div>
+      <div class="grammar-feedback" id="t11-answers"></div>
+      <div class="task-actions">
+        <button class="btn btn-primary" onclick="checkTask11()">Check Answers</button>
+        <button class="btn btn-secondary" onclick="resetTask11()">Reset Task</button>
+      </div>
+    </section>
+
+    <!-- TASK 12: SUMMARY -->
+    <section class="task-card summary-card" id="task-12">
+      <div class="task-header">
+        <div>
+          <span class="task-num">Task 12 • Finish &amp; Summary</span>
+          <h2 class="task-title">Sonya's Unit 5 Results</h2>
+        </div>
+      </div>
+      <div class="summary-top">
+        <div class="score-circle" id="summary-ring">
+          <div class="score-circle-inner">
+            <span class="score-pct" id="summary-pct">0%</span>
+            <span class="score-sub" id="summary-frac">0 / 90</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="serif" id="summary-heading" style="font-size: 1.25rem; margin-bottom: 4px;">Ready to wrap up?</h3>
+          <p id="summary-msg" style="color: var(--muted); font-size: 0.94rem;">Check your answers in the tasks above to see your live score breakdown here.</p>
+        </div>
+      </div>
+
+      <div class="breakdown-grid" id="breakdown-grid"></div>
+
+      <div class="task-actions" style="border-top: none; padding-top: 0;">
+        <button class="btn btn-primary" onclick="copyResults()">📋 Copy Results for Teacher</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Results copied to clipboard!</div>
+
+  <script>
+    // ==========================================
+    // GLOBAL STATE & SCORING
+    // ==========================================
+    const taskMeta = [
+      { id: 1, name: "1. Vowels Removed", max: 10, score: 0, checked: false },
+      { id: 2, name: "2. Narrative Tenses", max: 8, score: 0, checked: false },
+      { id: 3, name: "3. World of Sport", max: 8, score: 0, checked: false },
+      { id: 4, name: "4. Past & Present Habits", max: 8, score: 0, checked: false },
+      { id: 5, name: "5. Relationships & -ship", max: 8, score: 0, checked: false },
+      { id: 6, name: "6. Practical English", max: 6, score: 0, checked: false },
+      { id: 7, name: "7. Past Modals", max: 8, score: 0, checked: false },
+      { id: 8, name: "8. Regret Patterns", max: 6, score: 0, checked: false },
+      { id: 9, name: "9. B2/C1 Upgrade", max: 8, score: 0, checked: false },
+      { id: 10, name: "10. Fear Idioms", max: 8, score: 0, checked: false },
+      { id: 11, name: "11. Regret Cloze", max: 10, score: 0, checked: false }
+    ];
+
+    const TOTAL_MAX = 90;
+
+    function normalize(str) {
+      return (str || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function updateGlobalStats() {
+      let totalScore = 0;
+      let completedItems = 0;
+
+      taskMeta.forEach(t => {
+        totalScore += t.score;
+        if (t.checked) completedItems += t.max;
+
+        const badge = document.getElementById(`score-${t.id}`);
+        if (badge) {
+          badge.textContent = `${t.score} / ${t.max}`;
+          badge.classList.toggle("perfect", t.score === t.max && t.max > 0);
+        }
+
+        const navPill = document.getElementById(`nav-${t.id}`);
+        if (navPill) {
+          navPill.classList.toggle("done", t.checked && t.score === t.max);
+        }
+      });
+
+      const pct = Math.round((totalScore / TOTAL_MAX) * 100);
+      const progPct = Math.round((completedItems / TOTAL_MAX) * 100);
+
+      document.getElementById("header-progress").textContent = `${completedItems} / ${TOTAL_MAX}`;
+      document.getElementById("header-score").textContent = `${totalScore} / ${TOTAL_MAX}`;
+      document.getElementById("header-bar").style.width = `${progPct}%`;
+
+      // Update Summary Card
+      document.getElementById("summary-pct").textContent = `${pct}%`;
+      document.getElementById("summary-frac").textContent = `${totalScore} / ${TOTAL_MAX}`;
+      document.getElementById("summary-ring").style.background =
+        `conic-gradient(var(--green) ${pct}%, #E8E3DC ${pct}%)`;
+
+      const heading = document.getElementById("summary-heading");
+      const msg = document.getElementById("summary-msg");
+
+      if (completedItems === 0) {
+        heading.textContent = "Ready to wrap up?";
+        msg.textContent = "Check your answers in the tasks above to see your live score breakdown here.";
+      } else if (pct >= 90) {
+        heading.textContent = "Outstanding work, Sonya! 🎉";
+        msg.textContent = "You've really mastered Unit 5—grammar, collocations, and idioms are all clicking into place.";
+      } else if (pct >= 75) {
+        heading.textContent = "Great job, Sonya! 👏";
+        msg.textContent = "Strong result overall! Review any red highlights above so they stick for our next class.";
+      } else {
+        heading.textContent = "Good effort—keep going! 💪";
+        msg.textContent = "You've got a solid foundation. Try using the hints and re-checking the trickier tasks.";
+      }
+
+      const grid = document.getElementById("breakdown-grid");
+      grid.innerHTML = taskMeta.map(t => `
+        <div class="breakdown-item ${t.score === t.max ? 'perfect' : ''}">
+          <span>${t.name}</span>
+          <strong>${t.score} / ${t.max}</strong>
+        </div>
+      `).join("");
+    }
+
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("visible");
+    }
+
+    // ==========================================
+    // TASK 1: VOWELS REMOVED
+    // ==========================================
+    const t1Data = [
+      { code: "drft prt", ans: "drift apart", hint: "Gradually become less close until a friendship ends (2 words)" },
+      { code: "wlkng rd flg", ans: "walking red flag", hint: "A person with obvious warning signs of toxic behaviour (3 words)" },
+      { code: "gt cld ft", ans: "get cold feet", hint: "Suddenly feel too nervous to do something big, like a wedding (3 words)" },
+      { code: "pll strngs", ans: "pull strings", hint: "Secretly use your connections/influence to help someone (2 words)" },
+      { code: "cm crss s", ans: "come across as", hint: "Give a particular impression to others (3 words)" },
+      { code: "bt yrslf p", ans: "beat yourself up", hint: "Blame yourself too harshly for a mistake (3 words)" },
+      { code: "bsss vr", ans: "obsess over", hint: "Think about something too much in an unhealthy way (2 words)" },
+      { code: "sr sd thn dn", ans: "easier said than done", hint: "Sounds simple in theory, very hard in practice (4 words)" },
+      { code: "prssd fr tm", ans: "pressed for time", hint: "In a hurry, not having enough time (3 words)" },
+      { code: "lcky chrm", ans: "lucky charm", hint: "An object believed to bring good luck (2 words)" }
+    ];
+
+    function renderTask1() {
+      const c = document.getElementById("t1-container");
+      c.innerHTML = t1Data.map((item, i) => `
+        <div class="vowel-item">
+          <div class="vowel-top">
+            <span class="vowel-code">${i + 1}. ${item.code}</span>
+            <button class="btn-hint" type="button" onclick="toggleHint('t1-hint-${i}')">💡 Hint</button>
+          </div>
+          <input type="text" class="text-input" id="t1-in-${i}" placeholder="Type full phrase..." autocomplete="off" />
+          <div class="hint-box" id="t1-hint-${i}">${item.hint}</div>
+          <div class="answer-reveal" id="t1-ans-${i}">✓ Answer: ${item.ans}</div>
+        </div>
+      `).join("");
+    }
+
+    function checkTask1() {
+      let score = 0;
+      t1Data.forEach((item, i) => {
+        const input = document.getElementById(`t1-in-${i}`);
+        const rev = document.getElementById(`t1-ans-${i}`);
+        const val = normalize(input.value);
+        input.classList.remove("correct", "wrong");
+        if (val === item.ans) {
+          input.classList.add("correct");
+          rev.classList.remove("visible");
+          score++;
+        } else {
+          input.classList.add("wrong");
+          rev.classList.add("visible");
+        }
+      });
+      taskMeta[0].score = score;
+      taskMeta[0].checked = true;
+      updateGlobalStats();
+    }
+
+    function resetTask1() {
+      t1Data.forEach((_, i) => {
+        const input = document.getElementById(`t1-in-${i}`);
+        input.value = "";
+        input.classList.remove("correct", "wrong");
+        document.getElementById(`t1-ans-${i}`).classList.remove("visible");
+        document.getElementById(`t1-hint-${i}`).classList.remove("visible");
+      });
+      taskMeta[0].score = 0;
+      taskMeta[0].checked = false;
+      updateGlobalStats();
+    }
+
+    // ==========================================
+    // TASK 2: NARRATIVE TENSES
+    // ==========================================
+    const t2Answers = [
+      "was playing", "had trained", "was running", "blew",
+      "sent", "had never taken", "scored", "went"
+    ];
+
+    function checkTask2() {
+      let score = 0;
+      const selects = document.querySelectorAll("#t2-container select");
+      selects.forEach((sel, i) => {
+        sel.classList.remove("correct", "wrong");
+        if (sel.value === t2Answers[i]) {
+          sel.classList.add("correct");
+          score++;
+        } else {
+          sel.classList.add("wrong");
+        }
+      });
+      document.getElementById("t2-feedback").classList.add("visible");
+      taskMeta[1].score = score;
+      taskMeta[1].checked = true;
+      updateGlobalStats();
+    }
+
+    function resetTask2() {
+      const selects = document.querySelectorAll("#t2-container select");
+      selects.forEach(sel => {
+        sel.value = "";
+        sel.classList.remove("correct", "wrong");
+      });
+      document.getElementById("t2-feedback").classList.remove("visible");
+      taskMeta[1].score = 0;
+      taskMeta[1].checked = false;
+      updateGlobalStats();
+    }
+
+    // ==========================================
+    // MULTIPLE CHOICE TASKS (3, 4, 6, 7, 8)
+    // ==========================================
+    const mcTasks = {
+      3: [
+        { q: "1. The grass on the football ___ was super muddy after the rain.", opts: ["court", "pitch", "track"], ans: "pitch" },
+        { q: "2. Our team was ___ in the semi-finals after losing 2–1.", opts: ["sent off", "knocked out", "drawn"], ans: "knocked out" },
+        { q: "3. Spain ___ Brazil 3–0 in a thrilling match.", opts: ["won", "beat", "scored"], ans: "beat" },
+        { q: "4. Both athletes jumped 2.37 metres, so they were ___ for first place.", opts: ["tied", "fixed", "bribed"], ans: "tied" },
+        { q: "5. Fans were furious when they discovered it was a ___ match.", opts: ["bribed", "fixed", "ripped"], ans: "fixed" },
+        { q: "6. Having a pre-game ritual gives many athletes a ___ of control.", opts: ["sense", "feeling", "flood"], ans: "sense" },
+        { q: "7. The sports brand faced massive ___ on social media after its controversial ad.", opts: ["controversy", "backlash", "agency"], ans: "backlash" },
+        { q: "8. I ran too fast without warming up and immediately got a ___ in my side.", opts: ["stunt", "stitch", "slope"], ans: "stitch" }
+      ],
+      4: [
+        { q: "1. I ___ live in a small coastal town, but now I live in the city.", opts: ["used to", "am used to", "usually"], ans: "used to" },
+        { q: "2. She ___ goes for a run before work—it's part of her current routine.", opts: ["used to", "usually", "got used to"], ans: "usually" },
+        { q: "3. Did you ___ play any instruments when you were a child?", opts: ["used to", "use to", "usually"], ans: "use to" },
+        { q: "4. At first the hectic schedule was hard, but I'm slowly ___ it.", opts: ["used to", "getting used to", "use to"], ans: "getting used to" },
+        { q: "5. He ___ be very punctual, so we were shocked when he arrived early.", opts: ["didn't used to", "didn't use to", "wasn't used to"], ans: "didn't use to" },
+        { q: "6. After five years in London, she ___ driving on the left.", opts: ["used to", "is used to", "use to"], ans: "is used to" },
+        { q: "7. We ___ have coffee together every Friday when we worked at the same office.", opts: ["used to", "are used to", "get used to"], ans: "used to" },
+        { q: "8. I can't ___ waking up at 5 AM—I still feel exhausted!", opts: ["be used to", "get used to", "use to"], ans: "get used to" }
+      ],
+      6: [
+        { q: "1. A: \"Do you mind if I open the window? It's roasting in here.\"<br>B: \"___\"", opts: ["No, not at all. Go ahead.", "Yes, not at all.", "Yes, go ahead."], ans: "No, not at all. Go ahead.", note: "💡 Tip: 'Mind' means 'be bothered', so 'No, not at all' means 'Yes, you can!'" },
+        { q: "2. A: \"Would you mind ___ my cat while I'm out of town?\"", opts: ["looking after", "to look after", "look after"], ans: "looking after" },
+        { q: "3. A: \"Could you do me a big ___ and pick up some coffee?\"", opts: ["favour", "advice", "treat"], ans: "favour" },
+        { q: "4. A: \"Thanks so much for lending me your coat! I really ___ you one.\"", opts: ["owe", "lend", "treat"], ans: "owe" },
+        { q: "5. A: \"Do you agree that money buys happiness?\"<br>B: \"I agree with you ___ a point, but relationships matter more.\"", opts: ["to", "up to", "for"], ans: "up to" },
+        { q: "6. A: \"Are you angry about the delay?\"<br>B: \"No, ___! Don't worry about it.\"", opts: ["to some extent", "not at all", "partly"], ans: "not at all" }
+      ],
+      7: [
+        { q: "1. I'm exhausted today. I ___ stayed up until 3 AM watching Netflix.", opts: ["shouldn't have", "couldn't have", "wouldn't have"], ans: "shouldn't have" },
+        { q: "2. I ___ come to your party, but I caught a terrible cold at the last minute.", opts: ["should have", "could have", "would have"], ans: "would have" },
+        { q: "3. We ___ taken a taxi, but it was a sunny day so we chose to walk instead.", opts: ["should have", "could have", "would have"], ans: "could have" },
+        { q: "4. He ___ negotiated a higher salary before signing the contract—now he regrets it.", opts: ["should have", "would have", "couldn't have"], ans: "should have" },
+        { q: "5. I ___ driven you to the airport, but my driving licence had expired!", opts: ["should have", "could have", "would have"], ans: "would have" },
+        { q: "6. She ___ pointed out the mistake earlier, but she decided to stay quiet.", opts: ["would have", "could have", "shouldn't have"], ans: "could have" },
+        { q: "7. You ___ got so defensive when your boss gave you feedback—she was just trying to help.", opts: ["shouldn't have", "wouldn't have", "couldn't have"], ans: "shouldn't have" },
+        { q: "8. They 100% ___ kissed, but his ex walked into the gallery at the worst possible second!", opts: ["should have", "could have", "would have"], ans: "would have" }
+      ],
+      8: [
+        { q: "1. I really regret ___ those uncomfortable shoes.", opts: ["to buy", "buying"], ans: "buying" },
+        { q: "2. He still regrets ___ to quit without a backup plan.", opts: ["about his decision", "his decision"], ans: "his decision" },
+        { q: "3. She regrets ___ another language when she was at school.", opts: ["not to learn", "not learning"], ans: "not learning" },
+        { q: "4. Do you ever regret ___ to a different city?", opts: ["that you moved", "to move"], ans: "that you moved" },
+        { q: "5. I regret ___ him the truth when I had the chance.", opts: ["didn't tell", "not telling"], ans: "not telling" },
+        { q: "6. We really regret ___ your birthday party last weekend.", opts: ["about missing", "that we missed"], ans: "that we missed" }
+      ]
+    };
+
+    const mcSelections = {};
+
+    function renderMC(taskId) {
+      const container = document.getElementById(`t${taskId}-container`);
+      mcSelections[taskId] = {};
+      container.innerHTML = mcTasks[taskId].map((item, i) => `
+        <div class="mc-item" id="t${taskId}-item-${i}">
+          <div class="mc-question">${item.q}</div>
+          <div class="mc-options">
+            ${item.opts.map((opt, oi) => `
+              <button type="button" class="mc-btn" id="t${taskId}-btn-${i}-${oi}"
+                onclick="selectMC(${taskId}, ${i}, ${oi}, this)">${opt}</button>
+            `).join("")}
+          </div>
+          ${item.note ? `<div class="explain-note" id="t${taskId}-note-${i}">${item.note}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function selectMC(taskId, itemIdx, optIdx, btnEl) {
+      mcSelections[taskId][itemIdx] = mcTasks[taskId][itemIdx].opts[optIdx];
+      const siblings = btnEl.parentElement.querySelectorAll(".mc-btn");
+      siblings.forEach(b => b.classList.remove("selected", "correct", "wrong"));
+      btnEl.classList.add("selected");
+    }
+
+    function checkMC(taskId) {
+      let score = 0;
+      const items = mcTasks[taskId];
+      items.forEach((item, i) => {
+        const chosen = mcSelections[taskId][i];
+        const btns = document.querySelectorAll(`#t${taskId}-item-${i} .mc-btn`);
+        btns.forEach(b => {
+          b.classList.remove("correct", "wrong");
+          const txt = b.textContent;
+          if (txt === item.ans) {
+            b.classList.add("correct");
+          } else if (txt === chosen && chosen !== item.ans) {
+            b.classList.add("wrong");
+          }
+        });
+        if (chosen === item.ans) score++;
+        if (item.note) {
+          document.getElementById(`t${taskId}-note-${i}`).classList.add("visible");
+        }
+      });
+      const meta = taskMeta.find(t => t.id === taskId);
+      meta.score = score;
+      meta.checked = true;
+      updateGlobalStats();
+    }
+
+    function resetMC(taskId) {
+      renderMC(taskId);
+      const meta = taskMeta.find(t => t.id === taskId);
+      meta.score = 0;
+      meta.checked = false;
+      updateGlobalStats();
+    }
+
+    // ==========================================
+    // TASK 5: RELATIONSHIPS & -SHIP
+    // ==========================================
+    const t5Data = [
+      { q: "1. My sister and I have a very close ___ — we tell each other everything.", ans: "relationship", hint: "relation + 4 letters" },
+      { q: "2. One of the most important qualities a team captain needs is good ___ skills.", ans: "leadership", hint: "leader + 4 letters" },
+      { q: "3. My gym ___ expires next week, so I need to renew it.", ans: "membership", hint: "member + 4 letters" },
+      { q: "4. Marriage should be an equal ___ where both people support each other.", ans: "partnership", hint: "partner + 4 letters" },
+      { q: "5. We finish each other's sentences—we're completely on the same ___.", ans: "wavelength", hint: "Idiom: be on the same w_________" },
+      { q: "6. Everything looked perfect on ___, but in reality they argued every day.", ans: "paper", hint: "Idiom: look good on p_____" },
+      { q: "7. After university, we moved to different cities and slowly lost ___.", ans: "touch", hint: "Phrase: lose t____ with someone" },
+      { q: "8. He's ___ for cancelling plans at the last minute—everyone knows it!", ans: "notorious", hint: "Famous for something bad (starts with n)" }
+    ];
+
+    function renderTask5() {
+      const c = document.getElementById("t5-container");
+      c.innerHTML = t5Data.map((item, i) => `
+        <div class="fill-item">
+          <div class="fill-row">
+            <span>${item.q}</span>
+            <button class="btn-hint" type="button" onclick="toggleHint('t5-hint-${i}')">💡 Hint</button>
+          </div>
+          <input type="text" class="text-input" id="t5-in-${i}" placeholder="Type missing word..." autocomplete="off" />
+          <div class="hint-box" id="t5-hint-${i}">${item.hint}</div>
+          <div class="answer-reveal" id="t5-ans-${i}">✓ Answer: ${item.ans}</div>
+        </div>
+      `).join("");
+    }
+
+    function checkTask5() {
+      let score = 0;
+      t5Data.forEach((item, i) => {
+        const input = document.getElementById(`t5-in-${i}`);
+        const rev = document.getElementById(`t5-ans-${i}`);
+        input.classList.remove("correct", "wrong");
+        if (normalize(input.value) === item.ans) {
+          input.classList.add("correct");
+          rev.classList.remove("visible");
+          score++;
+        } else {
+          input.classList.add("wrong");
+          rev.classList.add("visible");
+        }
+      });
+      taskMeta[4].score = score;
+      taskMeta[4].checked = true;
+      updateGlobalStats();
+    }
+
+    function resetTask5() {
+      t5Data.forEach((_, i) => {
+        const input = document.getElementById(`t5-in-${i}`);
+        input.value = "";
+        input.classList.remove("correct", "wrong");
+        document.getElementById(`t5-ans-${i}`).classList.remove("visible");
+        document.getElementById(`t5-hint-${i}`).classList.remove("visible");
+      });
+      taskMeta[4].score = 0;
+      taskMeta[4].checked = false;
+      updateGlobalStats();
+    }
+
+    // ==========================================
+    // TASK 9: VOCABULARY UPGRADE
+    // ==========================================
+    const t9Data = [
+      {
+        q: `1. He always talks about starting a business, but he <span class="highlight-phrase">never actually does anything</span>.`,
+        accepted: ["is all talk and no action", "all talk and no action", "all talk", "is all talk"],
+        display: "is all talk and no action",
+        hint: "Idiom: be a__ t___ and no a_____"
+      },
+      {
+        q: `2. I couldn't sleep before the interview—I <span class="highlight-phrase">kept moving from side to side in bed</span> all night.`,
+        accepted: ["tossed and turned", "was tossing and turning", "toss and turn"],
+        display: "tossed and turned / was tossing and turning",
+        hint: "Phrase: t___ and t___"
+      },
+      {
+        q: `3. Arguing <span class="highlight-phrase">considered alone, without other factors</span> isn't a sign of a bad relationship.`,
+        accepted: ["in and of itself"],
+        display: "in and of itself",
+        hint: "4-word phrase: in ___ __ ______"
+      },
+      {
+        q: `4. People are often <span class="highlight-phrase">too fast to criticize</span> others without knowing the full story.`,
+        accepted: ["quick to judge", "quick to criticize"],
+        display: "quick to judge / quick to criticize",
+        hint: "Phrase: be q____ to j____ / c________"
+      },
+      {
+        q: `5. She <span class="highlight-phrase">finds it really difficult to refuse</span> when colleagues ask for help.`,
+        accepted: ["has a hard time saying no", "have a hard time saying no"],
+        display: "has a hard time saying no",
+        hint: "Phrase: h___ a h___ t___ s_____ no"
+      },
+      {
+        q: `6. We just <span class="highlight-phrase">assume it is completely obvious and certain</span> that we'll always have Wi-Fi.`,
+        accepted: ["take it as a given"],
+        display: "take it as a given",
+        hint: "Phrase: t___ it as a g____"
+      },
+      {
+        q: `7. The project failed <span class="highlight-phrase">because there wasn't enough</span> clear communication.`,
+        accepted: ["for lack of", "through lack of", "lack of"],
+        display: "for lack of",
+        hint: "Phrase: f__ l___ of"
+      },
+      {
+        q: `8. It's better to double-check the contract now—<span class="highlight-phrase">it's better to be careful now than suffer later</span>.`,
+        accepted: ["better safe than sorry", "it's better safe than sorry"],
+        display: "better safe than sorry",
+        hint: "Idiom: b_____ s___ than s____"
+      }
+    ];
+
+    function renderTask9() {
+      const c = document.getElementById("t9-container");
+      c.innerHTML = t9Data.map((item, i) => `
+        <div class="fill-item">
+          <div class="fill-row">
+            <span>${item.q}</span>
+            <button class="btn-hint" type="button" onclick="toggleHint('t9-hint-${i}')">💡 Hint</button>
+          </div>
+          <input type="text" class="text-input" id="t9-in-${i}" placeholder="Type upgraded phrase..." autocomplete="off" />
+          <div class="hint-box" id="t9-hint-${i}">${item.hint}</div>
+          <div class="answer-reveal" id="t9-ans-${i}">✓ Answer: ${item.display}</div>
+        </div>
+      `).join("");
+    }
+
+    function checkTask9() {
+      let score = 0;
+      t9Data.forEach((item, i) => {
+        const input = document.getElementById(`t9-in-${i}`);
+        const rev = document.getElementById(`t9-ans-${i}`);
+        const val = normalize(input.value);
+        input.classList.remove("correct", "wrong");
+        if (item.accepted.includes(val)) {
+          input.classList.add("correct");
+          rev.classList.remove("visible");
+          score++;
+        } else {
+          input.classList.add("wrong");
+          rev.classList.add("visible");
+        }
+      });
+      taskMeta[8].score = score;
+      taskMeta[8].checked = true;
+      updateGlobalStats();
+    }
+
+    function resetTask9() {
+      t9Data.forEach((_, i) => {
+        const input = document.getElementById(`t9-in-${i}`);
+        input.value = "";
+        input.classList.remove("correct", "wrong");
+        document.getElementById(`t9-ans-${i}`).classList.remove("visible");
+        document.getElementById(`t9-hint-${i}`).classList.remove("visible");
+      });
+      taskMeta[8].score = 0;
+      taskMeta[8].checked = false;
+      updateGlobalStats();
+    }
+
+    // ==========================================
+    // TASK 10: IDIOMS MATCHING GAME
+    // ==========================================
+    const t10Pairs = [
+      { id: 0, idiom: "jump at the chance", meaning: "quickly and enthusiastically accept a great opportunity" },
+      { id: 1, idiom: "lose one's nerve", meaning: "suddenly become too frightened to do what you planned" },
+      { id: 2, idiom: "not for the faint-hearted", meaning: "too scary or intense for easily frightened people" },
+      { id: 3, idiom: "keep one's wits about you", meaning: "stay calm and clear-headed in a stressful situation" },
+      { id: 4, idiom: "have your heart in your mouth", meaning: "feel extremely anxious or nervous" },
+      { id: 5, idiom: "go weak at the knees", meaning: "feel like you might fall down from strong emotion or fear" },
+      { id: 6, idiom: "take your breath away", meaning: "be so beautiful or surprising that you are amazed" },
+      { id: 7, idiom: "give someone the heebie-jeebies", meaning: "make someone feel creepy, nervous, or spooked" }
+    ];
+
+    let selectedLeft = null;
+    let matchedCount = 0;
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderTask10() {
+      selectedLeft = null;
+      matchedCount = 0;
+      const leftCol = document.getElementById("t10-left");
+      const rightCol = document.getElementById("t10-right");
+
+      leftCol.innerHTML = t10Pairs.map(p => `
+        <button type="button" class="match-card idiom" data-id="${p.id}" onclick="clickLeft(this)">${p.idiom}</button>
+      `).join("");
+
+      const shuffledRight = shuffle(t10Pairs);
+      rightCol.innerHTML = shuffledRight.map(p => `
+        <button type="button" class="match-card" data-id="${p.id}" onclick="clickRight(this)">${p.meaning}</button>
+      `).join("");
+    }
+
+    function clickLeft(el) {
+      if (el.classList.contains("matched")) return;
+      document.querySelectorAll("#t10-left .match-card").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      selectedLeft = el;
+    }
+
+    function clickRight(el) {
+      if (!selectedLeft || el.classList.contains("matched")) return;
+      const leftId = selectedLeft.getAttribute("data-id");
+      const rightId = el.getAttribute("data-id");
+
+      if (leftId === rightId) {
+        selectedLeft.classList.remove("selected");
+        selectedLeft.classList.add("matched");
+        el.classList.add("matched");
+        selectedLeft = null;
+        matchedCount++;
+        taskMeta[9].score = matchedCount;
+        taskMeta[9].checked = true;
+        updateGlobalStats();
+      } else {
+        const l = selectedLeft;
+        l.classList.add("shake");
+        el.classList.add("shake");
+        setTimeout(() => {
+          l.classList.remove("shake", "selected");
+          el.classList.remove("shake");
+        }, 380);
+        selectedLeft = null;
+      }
+    }
+
+    function resetTask10() {
+      renderTask10();
+      taskMeta[9].score = 0;
+      taskMeta[9].checked = false;
+      updateGlobalStats();
+    }
+
+    // ==========================================
+    // TASK 11: CONTEXTUAL CLOZE WITH WORD BANK
+    // ==========================================
+    const t11BankWords = [
+      "alluring", "anguish", "aware", "conflicted", "consuming",
+      "defensive", "embrace", "let go", "obsessing over", "resolve"
+    ];
+    const t11Answers = [
+      "consuming", "alluring", "defensive", "obsessing over", "anguish",
+      "conflicted", "resolve", "aware", "let go", "embrace"
+    ];
+
+    let activeBankWord = null;
+
+    function renderTask11Bank() {
+      const bank = document.getElementById("t11-bank");
+      bank.innerHTML = t11BankWords.map(w => `
+        <button type="button" class="bank-pill" data-word="${w}" onclick="selectBankWord(this)">${w}</button>
+      `).join("");
+
+      document.querySelectorAll("#t11-story .cloze-input").forEach(inp => {
+        inp.addEventListener("click", () => {
+          if (activeBankWord) {
+            inp.value = activeBankWord;
+            activeBankWord = null;
+            refreshBankUsed();
+          }
+        });
+        inp.addEventListener("input", refreshBankUsed);
+      });
+    }
+
+    function selectBankWord(btn) {
+      const word = btn.getAttribute("data-word");
+      if (activeBankWord === word) {
+        activeBankWord = null;
+        btn.classList.remove("active");
+        return;
+      }
+      document.querySelectorAll("#t11-bank .bank-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      activeBankWord = word;
+    }
+
+    function refreshBankUsed() {
+      const used = new Set();
+      document.querySelectorAll("#t11-story .cloze-input").forEach(inp => {
+        const v = normalize(inp.value);
+        if (v) used.add(v);
+      });
+      document.querySelectorAll("#t11-bank .bank-pill").forEach(p => {
+        const w = p.getAttribute("data-word");
+        p.classList.remove("active");
+        p.classList.toggle("used", used.has(w));
+      });
+    }
+
+    function checkTask11() {
+      let score = 0;
+      const inputs = document.querySelectorAll("#t11-story .cloze-input");
+      inputs.forEach((inp, i) => {
+        inp.classList.remove("correct", "wrong");
+        if (normalize(inp.value) === t11Answers[i]) {
+          inp.classList.add("correct");
+          score++;
+        } else {
+          inp.classList.add("wrong");
+        }
+      });
+
+      const ansBox = document.getElementById("t11-answers");
+      if (score < 10) {
+        ansBox.innerHTML = `<strong>Answer Key:</strong> ` +
+          t11Answers.map((a, i) => `(${i + 1}) ${a}`).join(" • ");
+        ansBox.classList.add("visible");
+      } else {
+        ansBox.classList.remove("visible");
+      }
+
+      taskMeta[10].score = score;
+      taskMeta[10].checked = true;
+      updateGlobalStats();
+    }
+
+    function resetTask11() {
+      activeBankWord = null;
+      document.querySelectorAll("#t11-story .cloze-input").forEach(inp => {
+        inp.value = "";
+        inp.classList.remove("correct", "wrong");
+      });
+      document.getElementById("t11-answers").classList.remove("visible");
+      refreshBankUsed();
+      taskMeta[10].score = 0;
+      taskMeta[10].checked = false;
+      updateGlobalStats();
+    }
+
+    // ==========================================
+    // COPY RESULTS FOR TEACHER
+    // ==========================================
+    function showToast(message) {
+      const t = document.getElementById("toast");
+      t.textContent = message;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function copyResults() {
+      const totalScore = taskMeta.reduce((sum, t) => sum + t.score, 0);
+      const pct = Math.round((totalScore / TOTAL_MAX) * 100);
+      const lines = [
+        `Sonya's Unit 5 Review Results: ${totalScore}/${TOTAL_MAX} (${pct}%)`,
+        "-----------------------------------",
+        ...taskMeta.map(t => `${t.name}: ${t.score}/${t.max}`)
+      ];
+      const text = lines.join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("📋 Results copied to clipboard!");
+      } catch (e) {
+        showToast("Could not copy automatically—please try again.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==========================================
+    // INIT
+    // ==========================================
+    window.onload = function () {
+      renderTask1();
+      renderMC(3);
+      renderMC(4);
+      renderTask5();
+      renderMC(6);
+      renderMC(7);
+      renderMC(8);
+      renderTask9();
+      renderTask10();
+      renderTask11Bank();
+      updateGlobalStats();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📚 Английский — База ДЗ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       Design Tokens & Base Styles
+       ========================================= */
+    :root {
+      --bg: #faf9f6;
+      --card: #ffffff;
+      --text: #1f2421;
+      --muted: #6b726e;
+      --border: #e8e4dc;
+      --border-hover: #d8cfc3;
+      --accent: #c85a32;
+      --accent-hover: #b04a26;
+      --accent-soft: #fdf1ec;
+      --green: #2e7d5b;
+      --green-soft: #eaf5f0;
+      --red: #c53030;
+      --red-soft: #fdecec;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 12px rgba(31, 36, 33, 0.04);
+      --shadow-hover: 0 8px 24px rgba(31, 36, 33, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 32px 16px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       Header & Controls
+       ========================================= */
+    .header {
+      margin-bottom: 24px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .repo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .repo-badge:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Search & Refresh Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 12px 14px 12px 40px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.12);
+    }
+
+    .search-input::placeholder {
+      color: #9aa09c;
+    }
+
+    .btn-refresh {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-refresh:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .btn-refresh:active {
+      transform: scale(0.98);
+    }
+
+    .btn-refresh.spinning .refresh-icon {
+      display: inline-block;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding: 0 2px;
+    }
+
+    .meta-count strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* =========================================
+       Homework Cards List
+       ========================================= */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hw-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hw-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-hover);
+    }
+
+    .hw-info {
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .hw-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .hw-filename {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .hw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      min-height: 40px;
+    }
+
+    .btn-open {
+      background: var(--bg);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-open:hover {
+      border-color: var(--text);
+      background: #f2efe9;
+    }
+
+    .btn-copy {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-copy:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-copy.copied {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    /* =========================================
+       States: Loading Skeleton, Empty, Error
+       ========================================= */
+    .skeleton-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skeleton-line {
+      height: 16px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #f0ede7 25%, #e6e1d8 50%, #f0ede7 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+
+    .skeleton-line.short {
+      width: 45%;
+      height: 12px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .state-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .state-box.error {
+      border-color: #f3c4c4;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .state-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .state-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .state-box.error .state-title {
+      color: var(--red);
+    }
+
+    /* =========================================
+       Toast Notification
+       ========================================= */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 560px) {
+      body {
+        padding: 20px 12px 56px;
+      }
+
+      .hw-card {
+        padding: 16px;
+      }
+
+      .hw-actions {
+        width: 100%;
+      }
+
+      .btn {
+        flex: 1 1 auto;
+      }
+
+      .btn-refresh {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <h1 class="title">📚 Английский — База ДЗ</h1>
+        <a id="repo-link" class="repo-badge" href="https://github.com/eng-me-mel/english-homework" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+      <p class="subtitle">Все загруженные HTML-задания автоматически появляются здесь. Копируйте ссылку в один клик и отправляйте ученикам.</p>
+    </header>
+
+    <!-- Toolbar: Search + Refresh -->
+    <section class="toolbar" aria-label="Поиск и управление">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Поиск домашнего задания..."
+          autocomplete="off"
+        />
+      </div>
+      <button type="button" id="refresh-btn" class="btn-refresh">
+        <span class="refresh-icon" aria-hidden="true">↻</span>
+        <span>Обновить список</span>
+      </button>
+    </section>
+
+    <!-- Counter Bar -->
+    <div class="meta-bar">
+      <span class="meta-count" id="meta-count">Загрузка заданий...</span>
+    </div>
+
+    <!-- Cards Container -->
+    <section id="cards-container" class="cards-list" aria-live="polite"></section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Ссылка скопирована!</div>
+
+  <script>
+    // =========================================
+    // Configuration & Repo Auto-Detection
+    // =========================================
+    const DEFAULT_OWNER = "eng-me-mel";
+    const DEFAULT_REPO = "english-homework";
+
+    /**
+     * Detects GitHub owner and repo name if hosted on *.github.io,
+     * falling back to DEFAULT_OWNER and DEFAULT_REPO otherwise.
+     */
+    function detectRepoConfig() {
+      const host = window.location.hostname || "";
+      const pathParts = window.location.pathname.split("/").filter(Boolean);
+
+      if (host.endsWith(".github.io")) {
+        const detectedOwner = host.replace(".github.io", "");
+        const detectedRepo = pathParts.length > 0 ? pathParts[0] : `${detectedOwner}.github.io`;
+        return { owner: detectedOwner, repo: detectedRepo };
+      }
+      return { owner: DEFAULT_OWNER, repo: DEFAULT_REPO };
+    }
+
+    const { owner, repo } = detectRepoConfig();
+    const API_URL = `https://api.github.com/repos/${owner}/${repo}/contents/`;
+    const PAGES_BASE = `https://${owner}.github.io/${repo}/`;
+
+    // Update GitHub badge link
+    const repoLinkEl = document.getElementById("repo-link");
+    if (repoLinkEl) {
+      repoLinkEl.href = `https://github.com/${owner}/${repo}`;
+      repoLinkEl.textContent = `${owner}/${repo} ↗`;
+    }
+
+    // State
+    let allHomework = [];
+    let toastTimer = null;
+
+    const cardsContainer = document.getElementById("cards-container");
+    const searchInput = document.getElementById("search-input");
+    const refreshBtn = document.getElementById("refresh-btn");
+    const metaCount = document.getElementById("meta-count");
+    const toastEl = document.getElementById("toast");
+
+    // =========================================
+    // Helpers
+    // =========================================
+
+    /**
+     * Formats a raw HTML filename into a clean readable title.
+     * Example: "unit_5_complete_review.html" -> "Unit 5 complete review"
+     */
+    function formatTitle(filename) {
+      const withoutExt = filename.replace(/\.html$/i, "");
+      const spaced = withoutExt.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+      if (!spaced) return filename;
+      return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+    }
+
+    /**
+     * Safely escapes HTML characters to prevent XSS.
+     */
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /**
+     * Shows a temporary toast notification at the bottom of the screen.
+     */
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    /**
+     * Copies text to clipboard using a reliable textarea + execCommand fallback
+     * so it works across all browsers and embedded contexts.
+     */
+    function copyToClipboard(text, btnEl) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, text.length);
+
+      let success = false;
+      try {
+        success = document.execCommand("copy");
+      } catch (err) {
+        success = false;
+      }
+      document.body.removeChild(textarea);
+
+      if (success) {
+        showToast("Ссылка скопирована!");
+        const originalText = btnEl.dataset.originalText || "Скопировать ссылку";
+        btnEl.textContent = "✓ Скопировано!";
+        btnEl.classList.add("copied");
+        setTimeout(() => {
+          btnEl.textContent = originalText;
+          btnEl.classList.remove("copied");
+        }, 1800);
+      } else {
+        showToast("Не удалось скопировать автоматически");
+      }
+    }
+
+    // =========================================
+    // Rendering Functions
+    // =========================================
+
+    function renderLoading() {
+      metaCount.textContent = "Загрузка заданий...";
+      cardsContainer.innerHTML = Array.from({ length: 3 }).map(() => `
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      `).join("");
+    }
+
+    function renderError(message) {
+      metaCount.textContent = "Ошибка загрузки";
+      cardsContainer.innerHTML = `
+        <div class="state-box error">
+          <span class="state-icon">⚠️</span>
+          <div class="state-title">Не удалось загрузить список заданий</div>
+          <p>${escapeHtml(message)}</p>
+        </div>
+      `;
+    }
+
+    function renderList(items) {
+      const total = allHomework.length;
+      const shown = items.length;
+
+      if (total === 0) {
+        metaCount.innerHTML = `Найдено заданий: <strong>0</strong>`;
+        cardsContainer.innerHTML = `
+          <div class="state-box">
+            <span class="state-icon">📂</span>
+            <div class="state-title">Пока нет домашних заданий</div>
+            <p>Загрузите любой <code>.html</code> файл в репозиторий <strong>${escapeHtml(owner)}/${escapeHtml(repo)}</strong>, и он автоматически появится здесь.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (shown === 0) {
+        metaCount.innerHTML = `Показано: <strong>0</strong> из <strong>${total}</strong>`;
+        cardsContainer.innerHTML = `
+          <div class="state-box">
+            <span class="state-icon">🔎</span>
+            <div class="state-title">Ничего не найдено</div>
+            <p>Попробуйте изменить поисковый запрос.</p>
+          </div>
+        `;
+        return;
+      }
+
+      metaCount.innerHTML = shown === total
+        ? `Всего заданий: <strong>${total}</strong>`
+        : `Показано: <strong>${shown}</strong> из <strong>${total}</strong>`;
+
+      cardsContainer.innerHTML = items.map(item => `
+        <article class="hw-card">
+          <div class="hw-info">
+            <h2 class="hw-title">${escapeHtml(item.title)}</h2>
+            <div class="hw-filename">${escapeHtml(item.name)}</div>
+          </div>
+          <div class="hw-actions">
+            <a
+              class="btn btn-open"
+              href="${escapeHtml(item.liveUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Открыть ↗</a>
+            <button
+              type="button"
+              class="btn btn-copy"
+              data-url="${escapeHtml(item.liveUrl)}"
+              data-original-text="Скопировать ссылку"
+            >Скопировать ссылку</button>
+          </div>
+        </article>
+      `).join("");
+
+      // Attach copy handlers
+      cardsContainer.querySelectorAll(".btn-copy").forEach(btn => {
+        btn.addEventListener("click", () => {
+          copyToClipboard(btn.getAttribute("data-url"), btn);
+        });
+      });
+    }
+
+    function applyFilter() {
+      const query = searchInput.value.trim().toLowerCase();
+      if (!query) {
+        renderList(allHomework);
+        return;
+      }
+      const filtered = allHomework.filter(item =>
+        item.title.toLowerCase().includes(query) ||
+        item.name.toLowerCase().includes(query)
+      );
+      renderList(filtered);
+    }
+
+    // =========================================
+    // Data Fetching
+    // =========================================
+
+    async function fetchHomework() {
+      renderLoading();
+      refreshBtn.classList.add("spinning");
+      refreshBtn.disabled = true;
+
+      try {
+        // Cache-busting query param ensures fresh file list after uploads
+        const response = await fetch(`${API_URL}?t=${Date.now()}`, {
+          headers: { Accept: "application/vnd.github.v3+json" }
+        });
+
+        if (!response.ok) {
+          if (response.status === 403) {
+            throw new Error("Превышен лимит запросов к GitHub API. Попробуйте обновить страницу через пару минут.");
+          }
+          if (response.status === 404) {
+            throw new Error(`Репозиторий ${owner}/${repo} не найден или является приватным.`);
+          }
+          throw new Error(`Ошибка сервера GitHub (код ${response.status}).`);
+        }
+
+        const data = await response.json();
+        if (!Array.isArray(data)) {
+          throw new Error("Неожиданный формат ответа от GitHub API.");
+        }
+
+        // Keep only .html files, excluding index.html
+        allHomework = data
+          .filter(file =>
+            file.type === "file" &&
+            /\.html$/i.test(file.name) &&
+            file.name.toLowerCase() !== "index.html"
+          )
+          .map(file => ({
+            name: file.name,
+            title: formatTitle(file.name),
+            liveUrl: `${PAGES_BASE}${encodeURIComponent(file.name)}`
+          }))
+          .sort((a, b) => a.title.localeCompare(b.title, "ru"));
+
+        applyFilter();
+      } catch (error) {
+        renderError(error.message || "Проверьте подключение к интернету и попробуйте снова.");
+      } finally {
+        refreshBtn.classList.remove("spinning");
+        refreshBtn.disabled = false;
+      }
+    }
+
+    // =========================================
+    // Events & Init
+    // =========================================
+    searchInput.addEventListener("input", applyFilter);
+    refreshBtn.addEventListener("click", fetchHomework);
+
+    window.onload = function () {
+      fetchHomework();
+    };
+  </script>
+</body>
+</html>

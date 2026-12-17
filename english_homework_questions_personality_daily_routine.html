@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Homework — Questions, Personality &amp; Daily Routine</title>
+
+  <!-- Strictly 2 Google Fonts: Playfair Display & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & BRAND PALETTE
+       ========================================================================== */
+    :root {
+      --pink: #FD5C85;
+      --pink-soft: #FFF0F4;
+      --yellow: #FFE69A;
+      --yellow-soft: rgba(255, 230, 154, 0.45);
+      --burgundy: #74060D;
+      --burgundy-muted: #8C3B40;
+      --bg-page: #FFFDF7;
+      --bg-card: #FFFFFF;
+      --border-subtle: rgba(116, 6, 13, 0.13);
+      --text-main: #3B1215;
+      --text-muted: #7B5054;
+
+      /* Feedback Colors */
+      --correct-text: #1F7A52;
+      --correct-bg: #EAF7F0;
+      --correct-border: #1F7A52;
+
+      --wrong-text: #C92A4F;
+      --wrong-bg: #FFF0F4;
+      --wrong-border: #C92A4F;
+
+      /* Typography */
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Radii & Shadows */
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --shadow-card: 0 8px 26px rgba(116, 6, 13, 0.055);
+      --shadow-soft: 0 3px 10px rgba(116, 6, 13, 0.045);
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: var(--font-body);
+    }
+
+    /* ==========================================================================
+       STICKY TOP NAVIGATION BAR
+       ========================================================================== */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 253, 247, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      box-shadow: 0 4px 14px rgba(116, 6, 13, 0.04);
+    }
+
+    .sticky-nav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 14px;
+      min-height: 38px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--burgundy);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover, .nav-pill:focus-visible {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      outline: none;
+    }
+
+    .nav-pill.completed {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .nav-pill.progress-pill {
+      background: var(--yellow);
+      border-color: rgba(116, 6, 13, 0.16);
+      color: var(--burgundy);
+    }
+
+    .nav-pill.progress-pill:hover {
+      border-color: var(--pink);
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & TYPOGRAPHIC HEADER (NO LOGO)
+       ========================================================================== */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 26px 15px 60px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 26px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--yellow);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 700;
+      color: var(--burgundy);
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin: 0;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       SHARED SECTION CARD
+       ========================================================================== */
+    .card-section {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 20px 16px;
+      margin-bottom: 26px;
+      scroll-margin-top: 76px;
+    }
+
+    @media (min-width: 600px) {
+      .card-section {
+        padding: 28px 26px;
+      }
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.28rem, 3.8vw, 1.55rem);
+      font-weight: 700;
+      color: var(--burgundy);
+      margin: 0 0 4px;
+      line-height: 1.25;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       SECTION 0: INTERACTIVE FLASHCARDS
+       ========================================================================== */
+    .flashcards-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-toggle-cards {
+      min-height: 44px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--pink);
+      background: var(--pink-soft);
+      color: var(--burgundy);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-toggle-cards:hover {
+      background: var(--pink);
+      color: #FFFFFF;
+    }
+
+    .flashcards-body {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1.5px dashed var(--border-subtle);
+    }
+
+    .flashcards-body.collapsed {
+      display: none;
+    }
+
+    .fc-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .fc-tab {
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-page);
+      color: var(--burgundy);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .fc-tab:hover {
+      border-color: var(--pink);
+    }
+
+    .fc-tab.active {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .fc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .fc-grid {
+        grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      }
+    }
+
+    .flip-card {
+      background: transparent;
+      perspective: 950px;
+      min-height: 138px;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      text-align: center;
+      width: 100%;
+    }
+
+    .flip-card:focus-visible {
+      outline: 3px solid var(--pink);
+      outline-offset: 3px;
+      border-radius: var(--radius-md);
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 138px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 13px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .flip-front {
+      background: var(--bg-page);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--burgundy);
+    }
+
+    .flip-card:hover .flip-front {
+      border-color: var(--pink);
+    }
+
+    .flip-word {
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .flip-ipa {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .flip-tap-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pink);
+      margin-top: 2px;
+    }
+
+    .flip-back {
+      background: var(--yellow);
+      border: 1.5px solid rgba(116, 6, 13, 0.18);
+      color: var(--burgundy);
+      transform: rotateY(180deg);
+    }
+
+    .flip-translation {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .flip-example {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.3;
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       EXERCISE HEADER & SHARED ITEM STYLES
+       ========================================================================== */
+    .exercise-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .filled-counter {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--burgundy-muted);
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .filled-counter.all-filled {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    .exercise-instruction {
+      margin: 6px 0 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .item-box {
+      background: var(--bg-page);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .item-box.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .item-box.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .item-prompt {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .item-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--burgundy);
+      font-size: 13px;
+      font-weight: 800;
+      margin-right: 8px;
+      vertical-align: 1px;
+      flex-shrink: 0;
+    }
+
+    .blank-pill {
+      display: inline-block;
+      min-width: 56px;
+      border-bottom: 2.5px dashed var(--pink);
+      color: var(--pink);
+      font-weight: 800;
+      text-align: center;
+      padding: 0 5px;
+      margin: 0 2px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .status-badge.correct {
+      background: var(--correct-border);
+      color: #FFFFFF;
+    }
+
+    .status-badge.wrong {
+      background: var(--wrong-border);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       EXERCISE 1: CRYSTAL-CLEAR CHAT CARDS & STRUCTURED INPUTS
+       ========================================================================== */
+    .chat-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .chat-card-title {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--burgundy-muted);
+    }
+
+    .chat-bubbles {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .chat-bubble {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+    }
+
+    .chat-bubble.bubble-a {
+      border-left: 4px solid var(--burgundy);
+    }
+
+    .chat-bubble.bubble-b {
+      border-left: 4px solid var(--pink);
+    }
+
+    .speaker-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .speaker-a {
+      background: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .speaker-b {
+      background: var(--pink);
+      color: #FFFFFF;
+    }
+
+    .bubble-text {
+      flex: 1;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.9;
+    }
+
+    /* Inline Pill Dropdowns inside Bubble A */
+    .inline-pill-select {
+      display: inline-block;
+      height: 36px;
+      padding: 0 28px 0 11px;
+      margin: 2px 3px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--burgundy);
+      background-color: var(--bg-page);
+      border: 1.5px solid rgba(116, 6, 13, 0.28);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%2374060D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      vertical-align: middle;
+      transition: all 0.18s ease;
+    }
+
+    .inline-pill-select:focus {
+      outline: none;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(253, 92, 133, 0.22);
+    }
+
+    .inline-pill-select.field-correct {
+      border-color: var(--correct-border);
+      background-color: var(--correct-bg);
+      color: var(--correct-text);
+    }
+
+    .inline-pill-select.field-wrong {
+      border-color: var(--wrong-border);
+      background-color: var(--wrong-bg);
+      color: var(--wrong-text);
+    }
+
+    /* Highlighted Yellow Missing-Word Badge inside Bubbles */
+    .word-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--burgundy);
+      border: 1.5px solid rgba(116, 6, 13, 0.18);
+      border-radius: 8px;
+      padding: 1px 9px;
+      margin: 0 2px;
+      font-family: monospace;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+
+    /* Structured Labeled Inputs Area below Bubble B */
+    .structured-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px dashed var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 13px;
+    }
+
+    @media (min-width: 580px) {
+      .structured-inputs.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .input-field-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .input-field-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .structured-text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 13px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-card);
+      border: 1.5px solid rgba(116, 6, 13, 0.24);
+      border-radius: var(--radius-sm);
+      transition: all 0.18s ease;
+    }
+
+    .structured-text-input:focus {
+      outline: none;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(253, 92, 133, 0.2);
+    }
+
+    .structured-text-input.field-correct {
+      border-color: var(--correct-border);
+      background: #FFFFFF;
+      color: var(--correct-text);
+      box-shadow: 0 0 0 2px rgba(31, 122, 82, 0.15);
+    }
+
+    .structured-text-input.field-wrong {
+      border-color: var(--wrong-border);
+      background: #FFFFFF;
+      color: var(--wrong-text);
+      box-shadow: 0 0 0 2px rgba(201, 42, 79, 0.15);
+    }
+
+    /* ==========================================================================
+       OPTION BUTTONS (EX 2 — 2 OPTIONS, EX 3 — 3 OPTIONS)
+       ========================================================================== */
+    .options-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .options-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 6px;
+    }
+
+    @media (min-width: 500px) {
+      .options-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      line-height: 1.3;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+    }
+
+    .opt-btn:focus-visible {
+      outline: 3px solid rgba(253, 92, 133, 0.35);
+      outline-offset: 1px;
+    }
+
+    .opt-btn.selected {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(253, 92, 133, 0.25);
+    }
+
+    .item-box.is-correct .opt-btn.selected {
+      background: var(--correct-text);
+      border-color: var(--correct-text);
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+
+    .item-box.is-wrong .opt-btn.selected {
+      background: var(--wrong-text);
+      border-color: var(--wrong-text);
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+
+    /* ==========================================================================
+       SELECT DROPDOWNS (EX 4)
+       ========================================================================== */
+    .control-wrap {
+      margin-top: 8px;
+    }
+
+    .styled-select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 40px 10px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      background-color: var(--bg-card);
+      border: 1.5px solid rgba(116, 6, 13, 0.22);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2374060D' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .styled-select:focus {
+      outline: none;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3.5px rgba(253, 92, 133, 0.2);
+    }
+
+    .item-box.is-correct .styled-select {
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .item-box.is-wrong .styled-select {
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    /* ==========================================================================
+       HINT TOGGLE
+       ========================================================================== */
+    .hint-row {
+      margin-top: 10px;
+    }
+
+    .hint-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      padding: 5px 8px;
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--burgundy-muted);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .hint-toggle:hover {
+      color: var(--pink);
+      background: rgba(253, 92, 133, 0.08);
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 6px;
+      padding: 10px 13px;
+      background: #FFF9E6;
+      border-left: 3.5px solid var(--pink);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      line-height: 1.45;
+    }
+
+    .hint-box.open {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       EXERCISE FOOTER ACTIONS & FEEDBACK
+       ========================================================================== */
+    .exercise-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1.5px dashed var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-check {
+      min-height: 46px;
+      padding: 11px 26px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--pink);
+      color: #FFFFFF;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 5px 14px rgba(253, 92, 133, 0.26);
+    }
+
+    .btn-check:hover:not(:disabled) {
+      background: var(--burgundy);
+      box-shadow: 0 6px 16px rgba(116, 6, 13, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .btn-check:disabled {
+      background: #E8D9DB;
+      color: #9C7D81;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-reset {
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+      background: var(--bg-page);
+    }
+
+    .disabled-note {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .exercise-feedback {
+      display: none;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .exercise-feedback.show {
+      display: block;
+    }
+
+    .exercise-feedback.perfect {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border: 1.5px solid var(--correct-border);
+    }
+
+    .exercise-feedback.partial {
+      background: var(--yellow-soft);
+      color: var(--burgundy);
+      border: 1.5px solid rgba(116, 6, 13, 0.16);
+    }
+
+    /* ==========================================================================
+       EXERCISE 5: VOICE MESSAGE (SEPARATED WORD BANK + SPOILER-FREE STARTERS)
+       ========================================================================== */
+    .voice-wordbank {
+      background: var(--yellow-soft);
+      border: 1.5px solid rgba(116, 6, 13, 0.15);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      margin-bottom: 20px;
+    }
+
+    .voice-wb-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin: 0 0 12px;
+    }
+
+    .wb-group {
+      margin-bottom: 12px;
+    }
+
+    .wb-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .wb-group-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--burgundy-muted);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .wb-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .wb-chip {
+      display: inline-block;
+      background: var(--bg-card);
+      border: 1px solid rgba(116, 6, 13, 0.16);
+      color: var(--burgundy);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .starters-heading {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin: 0 0 12px;
+    }
+
+    .speaking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 660px) {
+      .speaking-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .starter-card {
+      background: var(--bg-page);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+    }
+
+    .starter-card-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--burgundy);
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--yellow);
+    }
+
+    .starter-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .starter-note {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .voice-toggle-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 13px 20px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--pink);
+      background: var(--pink-soft);
+      color: var(--burgundy);
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .voice-toggle-card:hover {
+      box-shadow: 0 4px 14px rgba(253, 92, 133, 0.2);
+    }
+
+    .voice-toggle-card.checked {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    /* ==========================================================================
+       BOTTOM ALWAYS-VISIBLE PROGRESS SUMMARY CARD (FOR SCREENSHOT)
+       ========================================================================== */
+    .summary-card {
+      background: var(--bg-card);
+      border: 2.5px solid var(--pink);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 30px rgba(116, 6, 13, 0.085);
+      padding: 22px 18px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      scroll-margin-top: 76px;
+    }
+
+    @media (min-width: 600px) {
+      .summary-card {
+        padding: 26px 28px;
+      }
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .summary-title-wrap h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 4.2vw, 1.7rem);
+      color: var(--burgundy);
+      margin: 0 0 2px;
+    }
+
+    .summary-sub {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .summary-pct-badge {
+      background: var(--pink);
+      color: #FFFFFF;
+      font-size: clamp(1.25rem, 4.5vw, 1.6rem);
+      font-weight: 800;
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 14px rgba(253, 92, 133, 0.28);
+      white-space: nowrap;
+    }
+
+    .summary-pct-badge.complete {
+      background: var(--correct-border);
+      box-shadow: 0 4px 14px rgba(31, 122, 82, 0.25);
+    }
+
+    .summary-progress-track {
+      width: 100%;
+      height: 16px;
+      background: var(--yellow);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(116, 6, 13, 0.1);
+    }
+
+    .summary-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pink);
+      border-radius: var(--radius-pill);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .summary-progress-fill.complete {
+      background: var(--correct-border);
+    }
+
+    .summary-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .status-pill {
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .status-pill.pending {
+      background: #F4ECEE;
+      color: var(--text-muted);
+    }
+
+    .status-pill.partial {
+      background: var(--yellow);
+      color: var(--burgundy);
+    }
+
+    .status-pill.done {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border: 1px solid var(--correct-border);
+    }
+
+    .summary-total-line {
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      margin-bottom: 10px;
+    }
+
+    .screenshot-note {
+      text-align: center;
+      padding: 10px 14px;
+      background: var(--yellow-soft);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    /* ==========================================================================
+       OUTSIDE FOOTER & CUSTOM CONFIRMATION MODAL
+       ========================================================================== */
+    .page-footer {
+      text-align: center;
+      padding-top: 8px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn-clear-all {
+      margin-top: 10px;
+      min-height: 44px;
+      padding: 9px 22px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--burgundy-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-clear-all:hover {
+      border-color: var(--wrong-text);
+      color: var(--wrong-text);
+      background: var(--wrong-bg);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 18, 21, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 400px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(116, 6, 13, 0.22);
+      border: 1.5px solid var(--border-subtle);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--burgundy);
+      margin: 0 0 8px;
+    }
+
+    .modal-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0 0 20px;
+      font-weight: 600;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <nav class="sticky-nav" aria-label="Швидка навігація">
+    <div class="sticky-nav-inner">
+      <div class="nav-pills">
+        <a href="#flashcards-section" class="nav-pill">Картки</a>
+        <a href="#ex-1" class="nav-pill" data-nav="ex-1">Вправа 1</a>
+        <a href="#ex-2" class="nav-pill" data-nav="ex-2">Вправа 2</a>
+        <a href="#ex-3" class="nav-pill" data-nav="ex-3">Вправа 3</a>
+        <a href="#ex-4" class="nav-pill" data-nav="ex-4">Вправа 4</a>
+        <a href="#ex-5" class="nav-pill" data-nav="ex-5">Голосове</a>
+        <a href="#progress-section" class="nav-pill progress-pill">Прогрес</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main class="container">
+
+    <!-- Clean Typographic Header (No logo anywhere) -->
+    <header class="hero">
+      <span class="hero-eyebrow">Interactive Practice</span>
+      <h1 class="hero-title">English Homework</h1>
+      <p class="hero-subtitle">Questions, Personality &amp; Daily Routine</p>
+    </header>
+
+    <!-- Section 0: Interactive Flashcards -->
+    <section class="card-section" id="flashcards-section">
+      <div class="flashcards-header">
+        <div>
+          <h2 class="section-heading">Картки зі словами</h2>
+          <p class="section-sub">Натисни на картку, щоб перевернути. Перед тестами картки можна сховати.</p>
+        </div>
+        <button type="button" class="btn-toggle-cards" id="btn-toggle-cards" aria-expanded="true">
+          Сховати картки
+        </button>
+      </div>
+
+      <div class="flashcards-body" id="flashcards-body">
+        <div class="fc-tabs" id="fc-tabs" role="tablist" aria-label="Категорії карток"></div>
+        <div class="fc-grid" id="fc-grid"></div>
+      </div>
+    </section>
+
+    <!-- Exercises 1–4 Mount Point -->
+    <div id="exercises-root"></div>
+
+    <!-- Exercise 5: Speaking Task (Separated Word Bank + Spoiler-Free Starters) -->
+    <section class="card-section" id="ex-5">
+      <div class="exercise-header">
+        <h2 class="section-heading">5. Голосове повідомлення</h2>
+      </div>
+      <p class="exercise-instruction">
+        Запиши голосове повідомлення (1–2 хвилини) та надішли мені в чат. Розкажи про свій звичайний день та опиши 1–2 людей, яких ти знаєш (подругу, одногрупницю чи когось із сім'ї).
+      </p>
+
+      <!-- TOP BLOCK: Word Bank (Soft Butter-Yellow) -->
+      <div class="voice-wordbank">
+        <h3 class="voice-wb-title">Слова, які можна використати (Word Bank)</h3>
+
+        <div class="wb-group">
+          <div class="wb-group-label">Рутина та зв'язки</div>
+          <div class="wb-chips">
+            <span class="wb-chip">wash my face</span>
+            <span class="wb-chip">have breakfast</span>
+            <span class="wb-chip">have a shower</span>
+            <span class="wb-chip">get ready</span>
+            <span class="wb-chip">go out</span>
+            <span class="wb-chip">get home</span>
+            <span class="wb-chip">get changed</span>
+            <span class="wb-chip">do my skincare routine</span>
+            <span class="wb-chip">watch TikTok</span>
+            <span class="wb-chip">then</span>
+            <span class="wb-chip">after that</span>
+          </div>
+        </div>
+
+        <div class="wb-group">
+          <div class="wb-group-label">Зовнішність і характер</div>
+          <div class="wb-chips">
+            <span class="wb-chip">friendly / unfriendly</span>
+            <span class="wb-chip">talkative / quiet</span>
+            <span class="wb-chip">generous / mean</span>
+            <span class="wb-chip">warm / cold</span>
+            <span class="wb-chip">hard-working / lazy</span>
+            <span class="wb-chip">funny / serious</span>
+            <span class="wb-chip">extrovert / shy</span>
+            <span class="wb-chip">tall / short / average height</span>
+            <span class="wb-chip">curly / straight / blonde / dark hair</span>
+            <span class="wb-chip">bald</span>
+            <span class="wb-chip">a beard</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEPARATE BLOCK BELOW: Spoiler-Free Sentence Starters -->
+      <h3 class="starters-heading">Sentence Starters (початок речень)</h3>
+      <div class="speaking-grid">
+        <div class="starter-card">
+          <h4 class="starter-card-title">Частина 1: Мій день</h4>
+          <ul class="starter-list">
+            <li>In the morning, I usually ...</li>
+            <li>Then I ...</li>
+            <li>After that, I ...</li>
+            <li>When I come back in the evening, I ...</li>
+            <li>Before bed, I always ...</li>
+          </ul>
+        </div>
+
+        <div class="starter-card">
+          <h4 class="starter-card-title">Частина 2: Про людину</h4>
+          <ul class="starter-list">
+            <li>I want to tell you about my ...</li>
+            <li>He / She is ... <span class="starter-note">(зріст, статура або характер)</span></li>
+            <li>He / She has ... <span class="starter-note">(волосся, очі чи деталі)</span></li>
+            <li>I think he / she is very ... because ...</li>
+            <li>Sometimes he / she can be a bit ..., but ...</li>
+          </ul>
+        </div>
+      </div>
+
+      <button type="button" class="voice-toggle-card" id="voice-toggle-btn" aria-pressed="false">
+        <span id="voice-btn-label">🎙️ Я записала та надіслала голосове</span>
+      </button>
+    </section>
+
+    <!-- Bottom Always-Visible Screenshot Progress Card -->
+    <section class="summary-card" id="progress-section" aria-label="Мій прогрес — для скріншоту">
+      <div class="summary-top">
+        <div class="summary-title-wrap">
+          <h2>Мій прогрес</h2>
+          <div class="summary-sub">Заповнюється поступово після перевірки вправ</div>
+        </div>
+        <div class="summary-pct-badge" id="summary-pct-badge">0%</div>
+      </div>
+
+      <div
+        class="summary-progress-track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="33"
+        aria-valuenow="0"
+        id="summary-progress-aria"
+      >
+        <div class="summary-progress-fill" id="summary-progress-fill"></div>
+      </div>
+
+      <div class="summary-breakdown">
+        <div class="breakdown-row">
+          <span>Вправа 1 (Міні-діалоги)</span>
+          <span class="status-pill pending" id="sum-ex-1">0 / 8</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Вправа 2 (Характер — 1 з 2)</span>
+          <span class="status-pill pending" id="sum-ex-2">0 / 8</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Вправа 3 (Антоніми)</span>
+          <span class="status-pill pending" id="sum-ex-3">0 / 7</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Вправа 4 (Щоденна рутина)</span>
+          <span class="status-pill pending" id="sum-ex-4">0 / 9</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Вправа 5 (Голосове)</span>
+          <span class="status-pill pending" id="sum-ex-5">Очікує</span>
+        </div>
+      </div>
+
+      <div class="summary-total-line" id="summary-total-line">Правильно в тестах: 0 / 32</div>
+      <div class="screenshot-note">Зроби скріншот цієї картки та надішли викладачці 📸</div>
+    </section>
+
+    <!-- Outside Footer (kept outside screenshot card) -->
+    <footer class="page-footer">
+      <div>Прогрес зберігається автоматично в твоєму браузері.</div>
+      <button type="button" class="btn-clear-all" id="btn-clear-all">Очистити весь прогрес</button>
+    </footer>
+  </main>
+
+  <!-- Custom Confirmation Modal (No browser alert/confirm) -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modal-title">Очистити весь прогрес?</h2>
+      <p class="modal-text">Усі твої відповіді та відмітка про голосове будуть видалені.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-reset" id="modal-cancel">Скасувати</button>
+        <button type="button" class="btn-check" id="modal-confirm">Так, очистити</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       SECTION 0: FLASHCARDS DATA (3 CATEGORIES)
+       ======================================================================== */
+    const FLASHCARD_CATEGORIES = [
+      {
+        id: 'personality',
+        label: 'Personality & Opposites (14)',
+        cards: [
+          { en: 'friendly', ipa: '/ˈfrendli/', uk: 'дружній, привітний', ex: 'She is very friendly and always smiles.' },
+          { en: 'unfriendly', ipa: '/ʌnˈfrendli/', uk: 'недружній, непривітний', ex: 'Our neighbour seems a bit unfriendly.' },
+          { en: 'talkative', ipa: '/ˈtɔːkətɪv/', uk: 'балакучий, говіркий', ex: 'Lisa is super talkative!' },
+          { en: 'quiet', ipa: '/ˈkwaɪət/', uk: 'тихий, мовчазний', ex: 'He is very quiet during meetings.' },
+          { en: 'generous', ipa: '/ˈdʒenərəs/', uk: 'щедрий', ex: 'Anna is generous and loves giving gifts.' },
+          { en: 'mean', ipa: '/miːn/', uk: 'скупий, жадібний', ex: 'He is a bit mean — he never tips.' },
+          { en: 'warm', ipa: '/wɔːm/', uk: 'теплий, душевний', ex: 'Sarah is a warm, loving person.' },
+          { en: 'cold', ipa: '/kəʊld/', uk: 'холодний, відсторонений', ex: 'Her boss looks cold in meetings.' },
+          { en: 'hard-working', ipa: '/ˌhɑːd ˈwɜːkɪŋ/', uk: 'працьовитий', ex: 'She is hard-working and studies every day.' },
+          { en: 'lazy', ipa: '/ˈleɪzi/', uk: 'лінивий', ex: 'On Sundays I allow myself to be lazy.' },
+          { en: 'funny', ipa: '/ˈfʌni/', uk: 'веселий, смішний', ex: 'Mark is funny — he makes everyone laugh.' },
+          { en: 'serious', ipa: '/ˈsɪəriəs/', uk: 'серйозний', ex: 'Tom is way too serious and never jokes.' },
+          { en: 'extrovert', ipa: '/ˈekstrəvɜːt/', uk: 'екстраверт, товариський', ex: 'Ben is an extrovert and loves parties.' },
+          { en: 'shy', ipa: '/ʃaɪ/', uk: "сором'язливий", ex: 'David is quite shy with strangers.' }
+        ]
+      },
+      {
+        id: 'routine',
+        label: 'Daily Routine (10)',
+        cards: [
+          { en: 'wash my face', ipa: '', uk: 'вмиватися', ex: 'I wake up and wash my face with cold water.' },
+          { en: 'have breakfast', ipa: '', uk: 'снідати', ex: 'I usually have breakfast in the kitchen.' },
+          { en: 'have a shower', ipa: '', uk: 'приймати душ', ex: 'Next, I have a shower to wake up.' },
+          { en: 'get ready', ipa: '', uk: 'збиратися / готуватися', ex: 'I pack my bag and get ready for university.' },
+          { en: 'go out', ipa: '', uk: 'виходити (з дому / гуляти)', ex: 'At 8:45, I go out and walk to the bus stop.' },
+          { en: 'get home / come back home', ipa: '', uk: 'повернутися додому', ex: 'When I get home in the evening, I feel tired.' },
+          { en: 'get changed', ipa: '', uk: 'переодягатися', ex: 'First, I get changed into comfy home clothes.' },
+          { en: 'do my skincare routine', ipa: '', uk: 'робити догляд за шкірою', ex: 'In the evening, I do my skincare routine.' },
+          { en: 'watch TikTok', ipa: '', uk: 'дивитися TikTok', ex: 'Finally, I relax in bed and watch TikTok.' },
+          { en: 'then / after that', ipa: '', uk: 'потім / після цього', ex: 'I get changed. After that, I have dinner.' }
+        ]
+      },
+      {
+        id: 'review',
+        label: 'Questions & Review (8)',
+        cards: [
+          { en: 'What is ... like?', ipa: '', uk: 'Який...? (характер / погода / враження)', ex: 'What is your new groupmate like?' },
+          { en: 'What does ... look like?', ipa: '', uk: 'Як ... виглядає? (зовнішність)', ex: 'What does your best friend look like?' },
+          { en: 'tough', ipa: '/tʌf/', uk: 'важкий, складний', ex: 'My language classes are quite tough.' },
+          { en: 'foreign', ipa: '/ˈfɒrən/', uk: 'іноземний', ex: 'She learns two foreign languages.' },
+          { en: 'put effort into sth', ipa: '/ˈefət/', uk: 'докладати зусиль до чогось', ex: 'I put a lot of effort into my studies.' },
+          { en: 'bald', ipa: '/bɔːld/', uk: 'лисий', ex: 'Our new teacher is tall and bald.' },
+          { en: 'a beard', ipa: '/bɪəd/', uk: 'борода', ex: 'He has a short dark beard.' },
+          { en: 'average height', ipa: '/haɪt/', uk: 'середнього зросту', ex: 'My cousin is average height.' }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       EXERCISES 1–4 DATA (32 TEST ITEMS TOTAL)
+       ======================================================================== */
+    const EXERCISES = [
+      {
+        id: 'ex-1',
+        title: '1. Mini-dialogues — Questions & Missing Words',
+        instruction: 'У репліці A обери правильну форму питання (is / are ... like або does / do ... look like). У репліці B впиши пропущені слова повністю (разом із першою літерою).',
+        type: 'chat-dialogue',
+        items: [
+          {
+            id: '1-1',
+            bubbleA: [
+              { t: 'What ' },
+              { s: '1-1-s1', opts: ['is', 'are', 'does', 'do'], correct: 'is' },
+              { t: ' your new groupmate ' },
+              { s: '1-1-s2', opts: ['like', 'look like'], correct: 'like' },
+              { t: '?' }
+            ],
+            bubbleB: [
+              { t: "She's super " },
+              { badge: 't________ (9)' },
+              { t: ' — she can chat during the whole break without stopping!' }
+            ],
+            inputs: [
+              { id: '1-1-i1', label: 'Слово з B (t... — 9 літер):', acc: ['talkative'] }
+            ],
+            hint: "У відповіді описують характер (не зовнішність), а слово на 't' означає людину, яка багато говорить."
+          },
+          {
+            id: '1-2',
+            bubbleA: [
+              { t: 'What ' },
+              { s: '1-2-s1', opts: ['is', 'are', 'does', 'do'], correct: 'does' },
+              { t: ' your new teacher ' },
+              { s: '1-2-s2', opts: ['like', 'look like'], correct: 'look like' },
+              { t: '?' }
+            ],
+            bubbleB: [
+              { t: "He's quite tall, " },
+              { badge: 'b___ (4)' },
+              { t: ', and has a short dark ' },
+              { badge: 'b____ (5)' },
+              { t: '.' }
+            ],
+            inputs: [
+              { id: '1-2-i1', label: 'Слово 1 з B (b... — 4 літери):', acc: ['bald'] },
+              { id: '1-2-i2', label: 'Слово 2 з B (b... — 5 літер):', acc: ['beard'] }
+            ],
+            hint: "Йдеться про зовнішність! Перше слово на 'b' — без волосся, друге — волосся на обличчі."
+          },
+          {
+            id: '1-3',
+            bubbleA: [
+              { t: 'What ' },
+              { s: '1-3-s1', opts: ['is', 'are', 'does', 'do'], correct: 'are' },
+              { t: ' your ' },
+              { badge: 'f______ (7)' },
+              { t: ' language classes ' },
+              { s: '1-3-s2', opts: ['like', 'look like'], correct: 'like' },
+              { t: '?' }
+            ],
+            bubbleB: [
+              { t: "They're quite " },
+              { badge: 't____ (5)' },
+              { t: ', so I have to put a lot of ' },
+              { badge: 'e_____ (6)' },
+              { t: ' into them.' }
+            ],
+            inputs: [
+              { id: '1-3-i1', label: 'Слово з A (f... — 7 літер):', acc: ['foreign'] },
+              { id: '1-3-i2', label: 'Слово 1 з B (t... — 5 літер):', acc: ['tough'] },
+              { id: '1-3-i3', label: 'Слово 2 з B (e... — 6 літер):', acc: ['effort'] }
+            ],
+            hint: "Множина (classes) + загальне враження. У B: синонім до 'difficult' та іменник 'зусилля'."
+          },
+          {
+            id: '1-4',
+            bubbleA: [
+              { t: 'What ' },
+              { s: '1-4-s1', opts: ['is', 'are', 'does', 'do'], correct: 'does' },
+              { t: ' your best friend ' },
+              { s: '1-4-s2', opts: ['like', 'look like'], correct: 'look like' },
+              { t: '?' }
+            ],
+            bubbleB: [
+              { t: 'She has long ' },
+              { badge: 's_______ (8)' },
+              { t: ' ' },
+              { badge: 'b_____ (6)' },
+              { t: ' hair and big blue eyes.' }
+            ],
+            inputs: [
+              { id: '1-4-i1', label: 'Слово 1 з B (s... — 8 літер):', acc: ['straight'] },
+              { id: '1-4-i2', label: 'Слово 2 з B (b... — 6 літер):', acc: ['blonde', 'blond'] }
+            ],
+            hint: "Опис зовнішності. Волосся не кучеряве, а..., і світлого кольору."
+          },
+          {
+            id: '1-5',
+            bubbleA: [
+              { t: 'What ' },
+              { s: '1-5-s1', opts: ['is', 'are', 'does', 'do'], correct: 'is' },
+              { t: ' Anna ' },
+              { s: '1-5-s2', opts: ['like', 'look like'], correct: 'like' },
+              { t: '?' }
+            ],
+            bubbleB: [
+              { t: "She's very " },
+              { badge: 'f_______ (8)' },
+              { t: ' and ' },
+              { badge: 'g_______ (8)' },
+              { t: ' — she always smiles and buys coffee for her friends.' }
+            ],
+            inputs: [
+              { id: '1-5-i1', label: 'Слово 1 з B (f... — 8 літер):', acc: ['friendly'] },
+              { id: '1-5-i2', label: 'Слово 2 з B (g... — 8 літер):', acc: ['generous'] }
+            ],
+            hint: "Питання про характер. У B: 'привітна' та 'щедра'."
+          },
+          {
+            id: '1-6',
+            bubbleA: [
+              { t: 'What ' },
+              { s: '1-6-s1', opts: ['is', 'are', 'does', 'do'], correct: 'does' },
+              { t: ' your cousin ' },
+              { s: '1-6-s2', opts: ['like', 'look like'], correct: 'look like' },
+              { t: '?' }
+            ],
+            bubbleB: [
+              { t: "He's average " },
+              { badge: 'h_____ (6)' },
+              { t: ' and has short ' },
+              { badge: 'c____ (5)' },
+              { t: ' dark hair.' }
+            ],
+            inputs: [
+              { id: '1-6-i1', label: 'Слово 1 з B (h... — 6 літер):', acc: ['height'] },
+              { id: '1-6-i2', label: 'Слово 2 з B (c... — 5 літер):', acc: ['curly'] }
+            ],
+            hint: "Питання про зовнішність. У B: 'середнього зросту' та 'кучеряве'."
+          },
+          {
+            id: '1-7',
+            bubbleA: [
+              { t: 'What ' },
+              { s: '1-7-s1', opts: ['is', 'are', 'does', 'do'], correct: 'is' },
+              { t: ' Mark ' },
+              { s: '1-7-s2', opts: ['like', 'look like'], correct: 'like' },
+              { t: '?' }
+            ],
+            bubbleB: [
+              { t: "He's super " },
+              { badge: 'f____ (5)' },
+              { t: " — he always makes everyone laugh, and he's very " },
+              { badge: 'h___-w______ (4-7)' },
+              { t: ' too!' }
+            ],
+            inputs: [
+              { id: '1-7-i1', label: 'Слово 1 з B (f... — 5 літер):', acc: ['funny'] },
+              { id: '1-7-i2', label: 'Слово 2 з B (h...-w... — 4-7 літер):', acc: ['hard-working', 'hardworking', 'hard working'] }
+            ],
+            hint: "Характер! Перше слово — веселий/смішний, друге — складне слово з дефісом про працьовитість."
+          },
+          {
+            id: '1-8',
+            bubbleA: [
+              { t: 'What ' },
+              { s: '1-8-s1', opts: ['is', 'are', 'does', 'do'], correct: 'do' },
+              { t: ' your parents ' },
+              { s: '1-8-s2', opts: ['like', 'look like'], correct: 'look like' },
+              { t: '?' }
+            ],
+            bubbleB: [
+              { t: 'Both of them are quite ' },
+              { badge: 't___ (4)' },
+              { t: ' and have ' },
+              { badge: 'd___ (4)' },
+              { t: ' hair.' }
+            ],
+            inputs: [
+              { id: '1-8-i1', label: 'Слово 1 з B (t... — 4 літери):', acc: ['tall'] },
+              { id: '1-8-i2', label: 'Слово 2 з B (d... — 4 літери):', acc: ['dark'] }
+            ],
+            hint: "Батьки — множина (they), а в B опис зовнішності: зріст і колір волосся."
+          }
+        ]
+      },
+      {
+        id: 'ex-2',
+        title: '2. Personality Adjectives — Choose the Correct Word',
+        instruction: 'Прочитай речення та обери один із двох прикметників, який підходить за змістом.',
+        type: 'choice-2',
+        items: [
+          {
+            id: '2-1',
+            prompt: "My roommate never washes the dishes and stays in bed until 1 p.m. He's quite ____.",
+            options: ['hard-working', 'lazy'],
+            correct: 'lazy',
+            hint: 'Спати до обіду й не мити посуд — точно не про працьовитість.'
+          },
+          {
+            id: '2-2',
+            prompt: "Kate loves helping new students and always smiles when she sees you. She's really ____.",
+            options: ['friendly', 'unfriendly'],
+            correct: 'friendly',
+            hint: 'Вона завжди посміхається й охоче допомагає.'
+          },
+          {
+            id: '2-3',
+            prompt: "Max never tips waiters and hates buying birthday gifts. He's a bit ____.",
+            options: ['generous', 'mean'],
+            correct: 'mean',
+            hint: 'Йдеться про небажання витрачати гроші на інших.'
+          },
+          {
+            id: '2-4',
+            prompt: "David feels nervous at big parties and prefers not to talk to strangers. He's quite ____.",
+            options: ['extrovert', 'shy'],
+            correct: 'shy',
+            hint: 'Він хвилюється серед незнайомців на гучних вечірках.'
+          },
+          {
+            id: '2-5',
+            prompt: "Sarah is super loving and always makes guests feel welcome at her home. She's a very ____ person.",
+            options: ['warm', 'cold'],
+            correct: 'warm',
+            hint: 'Поруч із нею затишно, приємно й душевно.'
+          },
+          {
+            id: '2-6',
+            prompt: "Tom never smiles and doesn't enjoy jokes at all. He's way too ____.",
+            options: ['funny', 'serious'],
+            correct: 'serious',
+            hint: 'Без жартів та усмішок.'
+          },
+          {
+            id: '2-7',
+            prompt: "Lisa can chat for hours with anyone on the bus or in a café. She's very ____.",
+            options: ['talkative', 'quiet'],
+            correct: 'talkative',
+            hint: 'Вона обожнює довгі розмови з будь-ким.'
+          },
+          {
+            id: '2-8',
+            prompt: "Ben is very confident and loves meeting new people at university events. He's a true ____.",
+            options: ['shy', 'extrovert'],
+            correct: 'extrovert',
+            hint: 'Впевнений у собі та відкритий до нових знайомств.'
+          }
+        ]
+      },
+      {
+        id: 'ex-3',
+        title: '3. Opposites in Context',
+        instruction: 'Обери правильний антонім, щоб речення мало сенс.',
+        type: 'choice-3',
+        items: [
+          {
+            id: '3-1',
+            prompt: 'Anna is usually very <strong>talkative</strong>, but today she has a headache so she is really ____.',
+            options: ['mean', 'lazy', 'quiet'],
+            correct: 'quiet',
+            hint: 'Протилежність до балакучої (talkative) людини.'
+          },
+          {
+            id: '3-2',
+            prompt: 'My brother is very <strong>generous</strong>, not ____ — he always shares everything.',
+            options: ['mean', 'shy', 'cold'],
+            correct: 'mean',
+            hint: 'Антонім до щедрого (generous).'
+          },
+          {
+            id: '3-3',
+            prompt: 'Our new neighbour seems a bit <strong>unfriendly</strong> at first, not very ____.',
+            options: ['serious', 'friendly', 'quiet'],
+            correct: 'friendly',
+            hint: 'Прибери префікс un- від виділеного слова.'
+          },
+          {
+            id: '3-4',
+            prompt: "I'm quite <strong>hard-working</strong> during the week, so on Sunday I allow myself to be a bit ____.",
+            options: ['cold', 'unfriendly', 'lazy'],
+            correct: 'lazy',
+            hint: 'Антонім до працьовитості — можна просто відпочити й нічого не робити.'
+          },
+          {
+            id: '3-5',
+            prompt: 'Her boss looks very <strong>cold</strong> in meetings, not ____ at all.',
+            options: ['lazy', 'warm', 'mean'],
+            correct: 'warm',
+            hint: 'Протилежність до холодної (cold) людини.'
+          },
+          {
+            id: '3-6',
+            prompt: 'Mark is usually super <strong>funny</strong>, so it was strange to see him so ____ yesterday.',
+            options: ['serious', 'shy', 'quiet'],
+            correct: 'serious',
+            hint: 'Протилежність до веселого (funny).'
+          },
+          {
+            id: '3-7',
+            prompt: "My sister is a total <strong>extrovert</strong>, while I'm much more ____ with new people.",
+            options: ['mean', 'lazy', 'shy'],
+            correct: 'shy',
+            hint: 'Антонім до екстраверта в нашому списку.'
+          }
+        ]
+      },
+      {
+        id: 'ex-4',
+        title: "4. Daily Routine — A Student's Day",
+        instruction: 'Прочитай історію про звичайний день студентки та обери правильну фразу в кожному пункті.',
+        type: 'select',
+        items: [
+          {
+            id: '4-1',
+            prompt: 'I wake up at 7:30 and ____ with cold water.',
+            options: ['do my skincare routine', 'get changed', 'go out', 'wash my face'],
+            correct: 'wash my face',
+            hint: 'Перша дія з холодною водою одразу після пробудження.'
+          },
+          {
+            id: '4-2',
+            prompt: 'Next, I ____ to wake up completely.',
+            options: ['get home', 'have a shower', 'have breakfast', 'watch TikTok'],
+            correct: 'have a shower',
+            hint: 'Водна процедура зранку, щоб остаточно прокинутися.'
+          },
+          {
+            id: '4-3',
+            prompt: 'After that, I go to the kitchen and ____.',
+            options: ['get changed', 'go out', 'have a shower', 'have breakfast'],
+            correct: 'have breakfast',
+            hint: 'Що зазвичай роблять на кухні зранку?'
+          },
+          {
+            id: '4-4',
+            prompt: 'Then I pack my bag and ____ for university.',
+            options: ['do my skincare routine', 'get changed', 'get ready', 'watch TikTok'],
+            correct: 'get ready',
+            hint: 'Збиратися та готуватися до виходу на пари.'
+          },
+          {
+            id: '4-5',
+            prompt: 'At 8:45, I ____ and walk to the bus stop.',
+            options: ['get home', 'go out', 'have breakfast', 'wash my face'],
+            correct: 'go out',
+            hint: 'Виходити з дому на зупинку.'
+          },
+          {
+            id: '4-6',
+            prompt: "When I ____ in the evening, I'm usually quite tired.",
+            options: ['get changed', 'get home', 'get ready', 'go out'],
+            correct: 'get home',
+            hint: 'Повертатися додому ввечері.'
+          },
+          {
+            id: '4-7',
+            prompt: 'First, I ____ into comfy home clothes.',
+            options: ['do my skincare routine', 'get changed', 'have a shower', 'wash my face'],
+            correct: 'get changed',
+            hint: 'Переодягатися в зручний домашній одяг.'
+          },
+          {
+            id: '4-8',
+            prompt: 'In the evening, I ____ before going to bed.',
+            options: ['do my skincare routine', 'get ready', 'go out', 'have breakfast'],
+            correct: 'do my skincare routine',
+            hint: 'Вечірній догляд за шкірою перед сном.'
+          },
+          {
+            id: '4-9',
+            prompt: 'Finally, I relax in bed and ____ for 20 minutes.',
+            options: ['get changed', 'have a shower', 'wash my face', 'watch TikTok'],
+            correct: 'watch TikTok',
+            hint: 'Короткі відео в телефоні перед сном.'
+          }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       STATE & LOCALSTORAGE
+       ======================================================================== */
+    const STORAGE_KEY = 'eng_hw_v3_clean';
+    const TOTAL_TEST_ITEMS = 32; // 8 + 8 + 7 + 9
+    const TOTAL_UNITS = 33;      // 32 test items + 1 voice task
+
+    let activeFlashcardTab = FLASHCARD_CATEGORIES[0].id;
+    let state = {
+      answers: {},         // fieldId or itemId -> string
+      checked: {},         // itemId -> boolean
+      fieldChecked: {},    // For Ex 1 individual dropdowns/inputs: fieldId -> boolean
+      exerciseChecked: {}, // exId -> boolean
+      voiceDone: false,
+      cardsCollapsed: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.answers = parsed.answers || {};
+            state.checked = parsed.checked || {};
+            state.fieldChecked = parsed.fieldChecked || {};
+            state.exerciseChecked = parsed.exerciseChecked || {};
+            state.voiceDone = Boolean(parsed.voiceDone);
+            state.cardsCollapsed = Boolean(parsed.cardsCollapsed);
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load saved state:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Could not save state:', err);
+      }
+    }
+
+    /* ========================================================================
+       HELPERS
+       ======================================================================== */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeText(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/[’‘`]/g, "'")
+        .trim()
+        .replace(/\s+/g, ' ')
+        .toLowerCase();
+    }
+
+    function getChatSelects(item) {
+      return item.bubbleA.filter((part) => Boolean(part.s));
+    }
+
+    function isItemFilled(ex, item) {
+      if (ex.type === 'chat-dialogue') {
+        const selectsOk = getChatSelects(item).every((sel) => {
+          const val = state.answers[sel.s];
+          return typeof val === 'string' && val.trim().length > 0;
+        });
+        const inputsOk = item.inputs.every((inp) => {
+          const val = state.answers[inp.id];
+          return typeof val === 'string' && val.trim().length > 0;
+        });
+        return selectsOk && inputsOk;
+      }
+      const val = state.answers[item.id];
+      return typeof val === 'string' && val.trim().length > 0;
+    }
+
+    function formatPromptWithBlank(htmlPrompt) {
+      return htmlPrompt.replace('____', '<span class="blank-pill">____</span>');
+    }
+
+    /* ========================================================================
+       FLASHCARDS RENDERING
+       ======================================================================== */
+    function renderFlashcardsSection() {
+      const bodyEl = document.getElementById('flashcards-body');
+      const toggleBtn = document.getElementById('btn-toggle-cards');
+      const tabsEl = document.getElementById('fc-tabs');
+
+      bodyEl.classList.toggle('collapsed', state.cardsCollapsed);
+      toggleBtn.textContent = state.cardsCollapsed ? 'Показати картки' : 'Сховати картки';
+      toggleBtn.setAttribute('aria-expanded', String(!state.cardsCollapsed));
+
+      tabsEl.innerHTML = '';
+      FLASHCARD_CATEGORIES.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fc-tab' + (cat.id === activeFlashcardTab ? ' active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(cat.id === activeFlashcardTab));
+        btn.textContent = cat.label;
+        btn.addEventListener('click', () => {
+          activeFlashcardTab = cat.id;
+          renderFlashcardsSection();
+        });
+        tabsEl.appendChild(btn);
+      });
+
+      const gridEl = document.getElementById('fc-grid');
+      const category = FLASHCARD_CATEGORIES.find((c) => c.id === activeFlashcardTab);
+      gridEl.innerHTML = '';
+
+      category.cards.forEach((card) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'flip-card';
+        btn.setAttribute('aria-label', `${card.en} — натисни, щоб побачити переклад`);
+        btn.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <span class="flip-word">${escapeHTML(card.en)}</span>
+              ${card.ipa ? `<span class="flip-ipa">${escapeHTML(card.ipa)}</span>` : ''}
+              <span class="flip-tap-hint">↻ натисни</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="flip-translation">${escapeHTML(card.uk)}</span>
+              <span class="flip-example">${escapeHTML(card.ex)}</span>
+            </div>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('flipped');
+        });
+        gridEl.appendChild(btn);
+      });
+    }
+
+    /* ========================================================================
+       EXERCISES 1–4 RENDERING
+       ======================================================================== */
+    function renderBubblePartsHTML(parts, exId, itemId) {
+      return parts
+        .map((part) => {
+          if (part.t) return escapeHTML(part.t);
+          if (part.badge) return `<span class="word-badge">${escapeHTML(part.badge)}</span>`;
+          if (part.s) {
+            const optsHTML = [
+              `<option value="">—</option>`,
+              ...part.opts.map((o) => `<option value="${escapeHTML(o)}">${escapeHTML(o)}</option>`)
+            ].join('');
+            return `
+              <select
+                class="inline-pill-select"
+                id="field-${part.s}"
+                data-ex="${exId}"
+                data-item="${itemId}"
+                data-field="${part.s}"
+                aria-label="Обери форму"
+              >${optsHTML}</select>
+            `;
+          }
+          return '';
+        })
+        .join('');
+    }
+
+    function renderExercises() {
+      const root = document.getElementById('exercises-root');
+      root.innerHTML = '';
+
+      EXERCISES.forEach((ex) => {
+        const section = document.createElement('section');
+        section.className = 'card-section';
+        section.id = ex.id;
+
+        section.innerHTML = `
+          <div class="exercise-header">
+            <h2 class="section-heading">${escapeHTML(ex.title)}</h2>
+            <div class="filled-counter" id="counter-${ex.id}">Заповнено: 0 / ${ex.items.length}</div>
+          </div>
+          <p class="exercise-instruction">${escapeHTML(ex.instruction)}</p>
+          <div class="items-list" id="list-${ex.id}"></div>
+          <div class="exercise-footer">
+            <div class="actions-row">
+              <button type="button" class="btn-check" id="check-${ex.id}" disabled>Перевірити</button>
+              <button type="button" class="btn-reset" id="reset-${ex.id}">Скинути вправу</button>
+            </div>
+            <div class="disabled-note" id="note-${ex.id}">Заповни всі поля у вправі, щоб відкрити перевірку.</div>
+            <div class="exercise-feedback" id="feedback-${ex.id}" aria-live="polite"></div>
+          </div>
+        `;
+
+        const listEl = section.querySelector(`#list-${ex.id}`);
+
+        ex.items.forEach((item, idx) => {
+          const itemBox = document.createElement('div');
+          itemBox.className = 'item-box';
+          itemBox.id = `item-${item.id}`;
+
+          let contentHTML = '';
+
+          if (ex.type === 'chat-dialogue') {
+            const colsClass = item.inputs.length >= 2 ? ' cols-2' : '';
+            const inputsHTML = item.inputs
+              .map((inp) => `
+                <div class="input-field-row">
+                  <label class="input-field-label" for="field-${inp.id}">${escapeHTML(inp.label)}</label>
+                  <input
+                    type="text"
+                    class="structured-text-input"
+                    id="field-${inp.id}"
+                    data-ex="${ex.id}"
+                    data-item="${item.id}"
+                    data-field="${inp.id}"
+                    placeholder="Введи слово повністю..."
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                  />
+                </div>
+              `)
+              .join('');
+
+            contentHTML = `
+              <div class="chat-card-header">
+                <span class="chat-card-title"><span class="item-num">${idx + 1}</span>Діалог ${idx + 1}</span>
+                <span class="status-badge" id="status-${item.id}" aria-hidden="true"></span>
+              </div>
+              <div class="chat-bubbles">
+                <div class="chat-bubble bubble-a">
+                  <span class="speaker-badge speaker-a">A</span>
+                  <div class="bubble-text">${renderBubblePartsHTML(item.bubbleA, ex.id, item.id)}</div>
+                </div>
+                <div class="chat-bubble bubble-b">
+                  <span class="speaker-badge speaker-b">B</span>
+                  <div class="bubble-text">${renderBubblePartsHTML(item.bubbleB, ex.id, item.id)}</div>
+                </div>
+              </div>
+              <div class="structured-inputs${colsClass}">
+                ${inputsHTML}
+              </div>
+            `;
+          } else if (ex.type === 'choice-2' || ex.type === 'choice-3') {
+            const gridClass = ex.type === 'choice-2' ? 'options-grid-2' : 'options-grid-3';
+            const buttonsHTML = item.options
+              .map((opt) => `
+                <button
+                  type="button"
+                  class="opt-btn"
+                  data-ex="${ex.id}"
+                  data-item="${item.id}"
+                  data-val="${escapeHTML(opt)}"
+                >${escapeHTML(opt)}</button>
+              `)
+              .join('');
+
+            contentHTML = `
+              <div class="item-top">
+                <p class="item-prompt"><span class="item-num">${idx + 1}</span>${formatPromptWithBlank(item.prompt)}</p>
+                <span class="status-badge" id="status-${item.id}" aria-hidden="true"></span>
+              </div>
+              <div class="${gridClass}">${buttonsHTML}</div>
+            `;
+          } else if (ex.type === 'select') {
+            const optionsHTML = [
+              `<option value="">— обери фразу —</option>`,
+              ...item.options.map((opt) => `<option value="${escapeHTML(opt)}">${escapeHTML(opt)}</option>`)
+            ].join('');
+
+            contentHTML = `
+              <div class="item-top">
+                <p class="item-prompt"><span class="item-num">${idx + 1}</span>${formatPromptWithBlank(escapeHTML(item.prompt))}</p>
+                <span class="status-badge" id="status-${item.id}" aria-hidden="true"></span>
+              </div>
+              <div class="control-wrap">
+                <select
+                  class="styled-select"
+                  id="select-${item.id}"
+                  data-ex="${ex.id}"
+                  data-item="${item.id}"
+                  aria-label="Пункт ${idx + 1}"
+                >${optionsHTML}</select>
+              </div>
+            `;
+          }
+
+          contentHTML += `
+            <div class="hint-row">
+              <button type="button" class="hint-toggle" data-hint-btn="${item.id}" aria-expanded="false">
+                💡 Підказка
+              </button>
+              <div class="hint-box" id="hint-${item.id}">${escapeHTML(item.hint)}</div>
+            </div>
+          `;
+
+          itemBox.innerHTML = contentHTML;
+          listEl.appendChild(itemBox);
+        });
+
+        root.appendChild(section);
+      });
+
+      bindEvents();
+      syncAllUI();
+    }
+
+    /* ========================================================================
+       EVENT LISTENERS
+       ======================================================================== */
+    function bindEvents() {
+      // Flashcards collapse toggle
+      document.getElementById('btn-toggle-cards').addEventListener('click', () => {
+        state.cardsCollapsed = !state.cardsCollapsed;
+        saveState();
+        renderFlashcardsSection();
+      });
+
+      // Ex 1 inline pill selects
+      document.querySelectorAll('.inline-pill-select').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          const exId = sel.dataset.ex;
+          const itemId = sel.dataset.item;
+          const fieldId = sel.dataset.field;
+          state.answers[fieldId] = sel.value;
+          delete state.fieldChecked[fieldId];
+          delete state.checked[itemId];
+          saveState();
+
+          updateItemUI(exId, itemId);
+          updateExerciseStatus(exId);
+          updateSummaryCard();
+        });
+      });
+
+      // Ex 1 structured text inputs
+      document.querySelectorAll('.structured-text-input').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const exId = inp.dataset.ex;
+          const itemId = inp.dataset.item;
+          const fieldId = inp.dataset.field;
+          state.answers[fieldId] = inp.value;
+          delete state.fieldChecked[fieldId];
+          delete state.checked[itemId];
+          saveState();
+
+          updateItemUI(exId, itemId);
+          updateExerciseStatus(exId);
+          updateSummaryCard();
+        });
+      });
+
+      // Ex 2 & Ex 3 option buttons
+      document.querySelectorAll('.opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const exId = btn.dataset.ex;
+          const itemId = btn.dataset.item;
+          state.answers[itemId] = btn.dataset.val;
+          delete state.checked[itemId];
+          saveState();
+
+          updateItemUI(exId, itemId);
+          updateExerciseStatus(exId);
+          updateSummaryCard();
+        });
+      });
+
+      // Ex 4 dropdown selects
+      document.querySelectorAll('.styled-select').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          const exId = sel.dataset.ex;
+          const itemId = sel.dataset.item;
+          state.answers[itemId] = sel.value;
+          delete state.checked[itemId];
+          saveState();
+
+          updateItemUI(exId, itemId);
+          updateExerciseStatus(exId);
+          updateSummaryCard();
+        });
+      });
+
+      // Hint toggles
+      document.querySelectorAll('.hint-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const itemId = btn.dataset.hintBtn;
+          const box = document.getElementById(`hint-${itemId}`);
+          const isOpen = box.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      // Check & Reset per exercise
+      EXERCISES.forEach((ex) => {
+        document.getElementById(`check-${ex.id}`).addEventListener('click', () => {
+          evaluateExercise(ex.id);
+        });
+        document.getElementById(`reset-${ex.id}`).addEventListener('click', () => {
+          resetExercise(ex.id);
+        });
+      });
+
+      // Ex 5 Voice Message Toggle
+      document.getElementById('voice-toggle-btn').addEventListener('click', () => {
+        state.voiceDone = !state.voiceDone;
+        saveState();
+        updateVoiceUI();
+        updateSummaryCard();
+      });
+
+      // Clear All Custom Modal
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        modal.classList.add('open');
+      });
+      document.getElementById('modal-cancel').addEventListener('click', () => {
+        modal.classList.remove('open');
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+      document.getElementById('modal-confirm').addEventListener('click', () => {
+        state.answers = {};
+        state.checked = {};
+        state.fieldChecked = {};
+        state.exerciseChecked = {};
+        state.voiceDone = false;
+        saveState();
+        syncAllUI();
+        modal.classList.remove('open');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    /* ========================================================================
+       UI SYNC & EVALUATION
+       ======================================================================== */
+    function updateItemUI(exId, itemId) {
+      const ex = EXERCISES.find((e) => e.id === exId);
+      const item = ex.items.find((i) => i.id === itemId);
+      const box = document.getElementById(`item-${itemId}`);
+      const badge = document.getElementById(`status-${itemId}`);
+      const checkVal = state.checked[itemId];
+
+      box.classList.remove('is-correct', 'is-wrong');
+      badge.className = 'status-badge';
+      badge.textContent = '';
+
+      if (checkVal === true) {
+        box.classList.add('is-correct');
+        badge.classList.add('correct');
+        badge.textContent = '✓';
+      } else if (checkVal === false) {
+        box.classList.add('is-wrong');
+        badge.classList.add('wrong');
+        badge.textContent = '✕';
+      }
+
+      if (ex.type === 'chat-dialogue') {
+        getChatSelects(item).forEach((selObj) => {
+          const el = document.getElementById(`field-${selObj.s}`);
+          if (!el) return;
+          const savedVal = state.answers[selObj.s] || '';
+          if (el.value !== savedVal) el.value = savedVal;
+          el.classList.remove('field-correct', 'field-wrong');
+          if (state.fieldChecked[selObj.s] === true) el.classList.add('field-correct');
+          else if (state.fieldChecked[selObj.s] === false) el.classList.add('field-wrong');
+        });
+
+        item.inputs.forEach((inpObj) => {
+          const el = document.getElementById(`field-${inpObj.id}`);
+          if (!el) return;
+          const savedVal = state.answers[inpObj.id] || '';
+          if (el.value !== savedVal) el.value = savedVal;
+          el.classList.remove('field-correct', 'field-wrong');
+          if (state.fieldChecked[inpObj.id] === true) el.classList.add('field-correct');
+          else if (state.fieldChecked[inpObj.id] === false) el.classList.add('field-wrong');
+        });
+      } else if (ex.type === 'choice-2' || ex.type === 'choice-3') {
+        const answer = state.answers[itemId] || '';
+        box.querySelectorAll('.opt-btn').forEach((b) => {
+          b.classList.toggle('selected', b.dataset.val === answer);
+        });
+      } else if (ex.type === 'select') {
+        const answer = state.answers[itemId] || '';
+        const sel = box.querySelector('.styled-select');
+        if (sel && sel.value !== answer) sel.value = answer;
+      }
+    }
+
+    function updateExerciseStatus(exId) {
+      const ex = EXERCISES.find((e) => e.id === exId);
+      const total = ex.items.length;
+      const filledCount = ex.items.filter((it) => isItemFilled(ex, it)).length;
+      const allFilled = filledCount === total;
+
+      const counterEl = document.getElementById(`counter-${exId}`);
+      const checkBtn = document.getElementById(`check-${exId}`);
+      const noteEl = document.getElementById(`note-${exId}`);
+      const feedbackEl = document.getElementById(`feedback-${exId}`);
+
+      counterEl.textContent = `Заповнено: ${filledCount} / ${total}`;
+      counterEl.classList.toggle('all-filled', allFilled);
+
+      checkBtn.disabled = !allFilled;
+      checkBtn.textContent = state.exerciseChecked[exId] ? 'Перевірити знову' : 'Перевірити';
+      noteEl.style.display = allFilled ? 'none' : 'block';
+
+      const allChecked = ex.items.every((it) => typeof state.checked[it.id] === 'boolean');
+      if (state.exerciseChecked[exId] && allChecked) {
+        const correctCount = ex.items.filter((it) => state.checked[it.id] === true).length;
+        feedbackEl.className = 'exercise-feedback show ' + (correctCount === total ? 'perfect' : 'partial');
+        if (correctCount === total) {
+          feedbackEl.textContent = `${correctCount} / ${total} правильно — Супер! Усе виконано бездоганно!`;
+        } else {
+          feedbackEl.textContent = `${correctCount} / ${total} правильно — Виправ виділені червоним поля (можеш відкрити 💡 підказку) і натисни «Перевірити знову».`;
+        }
+      } else {
+        feedbackEl.className = 'exercise-feedback';
+        feedbackEl.textContent = '';
+      }
+
+      // Top nav pill
+      const navPill = document.querySelector(`.nav-pill[data-nav="${exId}"]`);
+      const isPerfect = ex.items.every((it) => state.checked[it.id] === true);
+      if (navPill) {
+        navPill.classList.toggle('completed', isPerfect);
+        const num = exId.split('-')[1];
+        navPill.textContent = isPerfect ? `✓ Вправа ${num}` : `Вправа ${num}`;
+      }
+    }
+
+    function evaluateExercise(exId) {
+      const ex = EXERCISES.find((e) => e.id === exId);
+      if (!ex.items.every((it) => isItemFilled(ex, it))) return;
+
+      ex.items.forEach((item) => {
+        if (ex.type === 'chat-dialogue') {
+          let allOk = true;
+          getChatSelects(item).forEach((selObj) => {
+            const ok = (state.answers[selObj.s] || '') === selObj.correct;
+            state.fieldChecked[selObj.s] = ok;
+            if (!ok) allOk = false;
+          });
+          item.inputs.forEach((inpObj) => {
+            const norm = normalizeText(state.answers[inpObj.id] || '');
+            const ok = inpObj.acc.some((a) => normalizeText(a) === norm);
+            state.fieldChecked[inpObj.id] = ok;
+            if (!ok) allOk = false;
+          });
+          state.checked[item.id] = allOk;
+        } else {
+          state.checked[item.id] = (state.answers[item.id] || '') === item.correct;
+        }
+        updateItemUI(exId, item.id);
+      });
+
+      state.exerciseChecked[exId] = true;
+      saveState();
+
+      updateExerciseStatus(exId);
+      updateSummaryCard();
+    }
+
+    function resetExercise(exId) {
+      const ex = EXERCISES.find((e) => e.id === exId);
+      ex.items.forEach((item) => {
+        if (ex.type === 'chat-dialogue') {
+          getChatSelects(item).forEach((selObj) => {
+            delete state.answers[selObj.s];
+            delete state.fieldChecked[selObj.s];
+          });
+          item.inputs.forEach((inpObj) => {
+            delete state.answers[inpObj.id];
+            delete state.fieldChecked[inpObj.id];
+          });
+        } else {
+          delete state.answers[item.id];
+        }
+        delete state.checked[item.id];
+        updateItemUI(exId, item.id);
+      });
+      delete state.exerciseChecked[exId];
+      saveState();
+
+      updateExerciseStatus(exId);
+      updateSummaryCard();
+    }
+
+    function updateVoiceUI() {
+      const btn = document.getElementById('voice-toggle-btn');
+      const label = document.getElementById('voice-btn-label');
+      const navPill = document.querySelector('.nav-pill[data-nav="ex-5"]');
+
+      btn.classList.toggle('checked', state.voiceDone);
+      btn.setAttribute('aria-pressed', String(state.voiceDone));
+      label.textContent = state.voiceDone
+        ? '✅ Голосове надіслано!'
+        : '🎙️ Я записала та надіслала голосове';
+
+      if (navPill) {
+        navPill.classList.toggle('completed', state.voiceDone);
+        navPill.textContent = state.voiceDone ? '✓ Голосове' : 'Голосове';
+      }
+    }
+
+    function updateSummaryCard() {
+      let correctTests = 0;
+
+      EXERCISES.forEach((ex) => {
+        const total = ex.items.length;
+        const exCorrect = ex.items.filter((it) => state.checked[it.id] === true).length;
+        correctTests += exCorrect;
+
+        const pill = document.getElementById(`sum-${ex.id}`);
+        if (!pill) return;
+
+        const allChecked = ex.items.every((it) => typeof state.checked[it.id] === 'boolean');
+        if (state.exerciseChecked[ex.id] && allChecked) {
+          pill.textContent = exCorrect === total ? `✅ ${exCorrect} / ${total}` : `${exCorrect} / ${total}`;
+          pill.className = 'status-pill ' + (exCorrect === total ? 'done' : 'partial');
+        } else {
+          pill.textContent = `0 / ${total}`;
+          pill.className = 'status-pill pending';
+        }
+      });
+
+      const voicePill = document.getElementById('sum-ex-5');
+      if (state.voiceDone) {
+        voicePill.textContent = '✅ Надіслано';
+        voicePill.className = 'status-pill done';
+      } else {
+        voicePill.textContent = 'Очікує';
+        voicePill.className = 'status-pill pending';
+      }
+
+      const completedUnits = correctTests + (state.voiceDone ? 1 : 0);
+      const pct = Math.round((completedUnits / TOTAL_UNITS) * 100);
+      const isComplete = completedUnits === TOTAL_UNITS;
+
+      document.getElementById('summary-total-line').textContent =
+        `Правильно в тестах: ${correctTests} / ${TOTAL_TEST_ITEMS}`;
+
+      const pctBadge = document.getElementById('summary-pct-badge');
+      pctBadge.textContent = `${pct}%`;
+      pctBadge.classList.toggle('complete', isComplete);
+
+      const fill = document.getElementById('summary-progress-fill');
+      fill.style.width = `${pct}%`;
+      fill.classList.toggle('complete', isComplete);
+
+      const ariaBar = document.getElementById('summary-progress-aria');
+      ariaBar.setAttribute('aria-valuenow', String(completedUnits));
+    }
+
+    function syncAllUI() {
+      EXERCISES.forEach((ex) => {
+        ex.items.forEach((item) => updateItemUI(ex.id, item.id));
+        updateExerciseStatus(ex.id);
+      });
+      updateVoiceUI();
+      updateSummaryCard();
+    }
+
+    // Initialize App
+    loadState();
+    renderFlashcardsSection();
+    renderExercises();
+  </script>
+</body>
+</html>
